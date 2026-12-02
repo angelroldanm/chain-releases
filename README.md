@@ -49,6 +49,8 @@ Al abrir CHAIN por primera vez sale el **asistente**:
   un papel (preparar, explorar, montar, probar, revisar…) y se enciende el que está trabajando. Abajo, la **línea de
   tiempo**: lo hecho, lo que va ahora (raya naranja) y la previsión de lo que viene.
 - **«Te toca».** Si tienes varios proyectos, se turnan: el panel te dice a cuál le toca ahora y cuál va después.
+- **Números en la línea de tiempo.** Cada barra lleva encima el número de su paso. Con dos pasos a la vez, cada uno sale
+  sobre el robot que lo trabaja, o dice qué está esperando.
 - **Pasos a la vez.** En cada proyecto eliges cuántos pasos hace CHAIN a la vez en este PC (de 1 a 4). No se pisan:
   cada paso reserva lo que toca, y lo que usa Unreal va siempre de uno en uno.
 - **«Estoy usando Unreal».** Si vas a trabajar tú con Unreal, márcalo en el panel. CHAIN no cierra nunca un Unreal que
@@ -62,6 +64,11 @@ En CHAIN, el botón **«⚙ CHAIN»** (abajo a la derecha del panel) abre los aj
 
 **Proyectos** (de cada proyecto):
 - **Añadir proyecto / Volver a detectar:** busca si el proyecto es de Unreal y si está en Perforce.
+- **Dónde guarda CHAIN las cosas:** cada proyecto guarda sus datos (ficha, cola, relevos, panel) en su propia carpeta
+  `.chain`, dentro del proyecto. Un proyecto nuevo nunca crea la carpeta de otro. Al instalar una versión nueva, CHAIN
+  copia solo lo que ya tenías en un sitio antiguo, comprueba que está todo y te avisa; la carpeta vieja no se borra
+  hasta que pulsas «Borrar» en ese aviso.
+- **Turno:** los turnos de los proyectos van seguidos (1, 2, 3…); si quitas uno, los demás se corren solos.
 - **Perforce:** servidor, usuario y workspace, con **«Probar»** para comprobar que conecta; o **«este proyecto va sin
   Perforce»**.
 - **Orden en el turno:** con varios proyectos, cuál va primero (el 1).
