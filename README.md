@@ -1,0 +1,124 @@
+# CHAIN
+
+CHAIN es un programa para Windows que pone a trabajar a Claude Code en tu proyecto por turnos, sin que tengas que
+estar delante. Tú apuntas las tareas en una lista (la **cola**); CHAIN las coge de una en una (o varias a la vez),
+lanza a Claude Code para cada una, vigila que acaben bien y te lo enseña todo en un **panel**: qué se está haciendo,
+qué viene después y cuándo acabará la cola.
+
+![El panel de CHAIN con una cola de ejemplo](img/panel.png)
+
+## Qué necesitas
+
+- **Windows 10 u 11.**
+- **Claude Code** instalado y una **cuenta de Claude** con la que hayas entrado en Claude Code al menos una vez.
+- **Opcional: Perforce.** Si tu proyecto está en Perforce, CHAIN baja lo nuevo antes de cada paso y deja cada paso en
+  su propio grupo de cambios (sin subirlo). Sin Perforce también funciona.
+- **Opcional: DeepSeek.** Con una cuenta de DeepSeek, un ayudante (DSH) sube los pasos aprobados y los documenta.
+  Sin él, lo haces tú o tu Claude.
+
+## Cómo se instala
+
+1. En esta página, a la derecha, entra en **Releases** y descarga el archivo `CHAIN-x.y.z.zip` de la última versión.
+2. Descomprímelo (botón derecho → «Extraer todo»).
+3. Dentro, haz doble clic en **«Instalar CHAIN»**. Se instala en tu usuario (no pide administrador), crea el acceso
+   «CHAIN» en el escritorio y en el menú Inicio, y lo abre.
+
+Junto al zip va un archivo `.sha256`: es la «huella» del zip. CHAIN la usa para comprobar que la descarga ha llegado
+entera y sin cambios.
+
+## La primera vez
+
+Al abrir CHAIN por primera vez sale el **asistente**:
+
+1. **¿Este PC es el principal o un PC extra?** El principal es el que lleva la cola. Un PC extra ayuda al principal
+   con algunos pasos: solo hay que decirle cómo se llama y dónde está el principal en la red.
+2. **Tu ficha:** tu nombre, cómo firma tu Claude y en qué número empiezan tus pasos (si sois varios, cada persona usa
+   su tramo de números para que no choquen).
+3. **Añadir proyecto:** eliges la carpeta de tu proyecto. CHAIN mira solo si es de Unreal y si está en Perforce, te
+   enseña lo que ha detectado y lo guardas. Si algo no lo puede saber, te pregunta.
+4. **Ayuda paso a paso:** te dice qué le falta a cada proyecto para que la cadena trabaje con él y lo hace por ti
+   cuando puede.
+
+![El asistente: Proyectos, con datos de ejemplo](img/proyectos.png)
+
+## El día a día
+
+- **La cola.** Es la lista de tareas. Cada tarea es un **paso**, con un número. Las nuevas entran en la cola y CHAIN
+  las va cogiendo por orden.
+- **El panel.** Arriba, el paso en curso, cuánto lleva y cuándo acabará la cola. En medio, **la cadena**: cada robot es
+  un papel (preparar, explorar, montar, probar, revisar…) y se enciende el que está trabajando. Abajo, la **línea de
+  tiempo**: lo hecho, lo que va ahora (raya naranja) y la previsión de lo que viene.
+- **«Te toca».** Si tienes varios proyectos, se turnan: el panel te dice a cuál le toca ahora y cuál va después.
+- **Pasos a la vez.** En cada proyecto eliges cuántos pasos hace CHAIN a la vez en este PC (de 1 a 4). No se pisan:
+  cada paso reserva lo que toca, y lo que usa Unreal va siempre de uno en uno.
+- **«Estoy usando Unreal».** Si vas a trabajar tú con Unreal, márcalo en el panel. CHAIN no cierra nunca un Unreal que
+  no abrió él: mientras lo usas, sigue programando y revisando, y deja para después solo las pruebas que necesitan
+  Unreal. Al quitar la marca (o cerrar tu Unreal), las hace de una en una.
+- **Varios PCs.** Con un PC extra, los pasos se reparten entre los dos y el panel enseña las dos cadenas.
+
+## Los ajustes, uno por uno
+
+En CHAIN, el botón **«⚙ CHAIN»** (abajo a la derecha del panel) abre los ajustes.
+
+**Proyectos** (de cada proyecto):
+- **Añadir proyecto / Volver a detectar:** busca si el proyecto es de Unreal y si está en Perforce.
+- **Perforce:** servidor, usuario y workspace, con **«Probar»** para comprobar que conecta; o **«este proyecto va sin
+  Perforce»**.
+- **Orden en el turno:** con varios proyectos, cuál va primero (el 1).
+- **Puerto de su panel:** cada proyecto tiene su panel en su puerto; CHAIN propone uno libre.
+- **Sincronizar con Perforce antes de cada paso:** sí o no. Si falla, el paso sigue igual y el panel lo avisa.
+- **Pasos a la vez en este PC:** de 1 a 4.
+- **Carril B:** sí o no. Es un segundo carril que prepara datos y pruebas mientras el principal construye.
+- **Abrir su panel** y **Quitar** (lo quita de la lista; sus archivos siguen).
+
+**Este PC:**
+- **Principal o PC extra**, **Nombre de este PC** y **PC principal en la red** (solo si es un PC extra).
+- **Claude Code:** dónde está. CHAIN lo busca solo; si no lo encuentra, **«Buscar»** o **«Elegir…»**.
+
+**Tu ficha:** **Tu nombre**, **Firma de tu Claude** y **Mis pasos empiezan en**.
+
+**En el panel, «Ajustes»** (lo mismo que la ficha «Primera vez»):
+- **Tu área:** programación, interfaz o arte.
+- **DSH:** no (recomendado si no tienes cuenta de DeepSeek) o sí (DSH sube los pasos y los documenta).
+- **Dos PCs:** no, solo este PC (recomendado) o sí (la cadena se reparte entre dos PCs).
+- **Cuándo se suben los pasos:** «Cuando yo los apruebe» (recomendado) o «Solos», cuando el revisor dice que se
+  puede entregar.
+
+**Cómo trabajas:** lo que tu Claude tiene que saber de ti en cada proyecto (se apunta una vez, en el panel).
+
+**Novedades → Buscar actualizaciones:** sí o no (ver abajo).
+
+## Cómo se actualiza
+
+CHAIN mira sola si hay una versión nueva al abrirse y una vez al día. Si la hay, te enseña **«Hay una versión nueva ·
+Actualizar»** con lo que trae (qué hay nuevo y qué se ha arreglado), antes de que pulses nada. En el panel sale un
+botón dorado «⬆ CHAIN x.y.z» que lleva ahí.
+
+![El aviso de versión nueva, con sus novedades](img/aviso-version.png)
+
+Al pulsar **«Actualizar»**, CHAIN descarga la versión nueva, comprueba que ha llegado entera (tamaño y huella),
+se cierra un momento, se instala encima y se vuelve a abrir. **Tus proyectos, la cola, tu ficha y tus ajustes se
+quedan como estaban**, y si la cadena estaba haciendo un paso, no se corta: se reinicia cuando acaba.
+
+La primera vez que abres CHAIN después de actualizar sale **«Qué ha cambiado»**, con las novedades desde la versión que
+tenías (si te has saltado varias, todas juntas). Siempre puedes volver a verlas en **Novedades**.
+
+![Novedades y el ajuste «Buscar actualizaciones»](img/novedades.png)
+
+Sin internet no pasa nada: CHAIN no avisa y sigue como siempre. Si no quieres que busque, desmarca **«Buscar
+actualizaciones»** en Novedades.
+
+## Si algo falla
+
+- **CHAIN no abre:** vuelve a pasar «Instalar CHAIN» desde el zip. Si sigue, sale un mensaje con la ruta de un archivo
+  de registro: pásaselo a quien te dio CHAIN.
+- **«No encuentro Claude Code»:** instálalo, entra una vez con tu cuenta y pulsa «Buscar» en el aviso; o «Elegir…» y
+  señala `claude.exe`.
+- **Perforce no conecta:** en Proyectos, revisa servidor, usuario y workspace y pulsa «Probar». Si no usas Perforce,
+  marca «este proyecto va sin Perforce».
+- **El panel dice que no se pone al día:** pulsa el botón ↻ del panel.
+- **Un paso se queda parado:** en el panel sale en rojo con el motivo. Clic derecho en el paso → «Reanudar» cuando lo
+  hayas resuelto.
+- **La actualización dice que la descarga no coincide:** no se ha instalado nada y CHAIN sigue como estaba. Vuelve a
+  probar más tarde; si se repite, descarga el zip a mano desde Releases.
+- **«Es una copia de desarrollo»:** esa CHAIN se actualiza con git, no con el botón.
