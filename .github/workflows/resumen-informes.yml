@@ -1,0 +1,44 @@
+# Paso 210: resumen semanal de los informes de CHAIN. Agrupa las incidencias «informe» de los últimos 7 días por
+# fallo, versión y número de instalaciones, y abre una incidencia «resumen». Usa solo el GITHUB_TOKEN de la propia
+# Action (sin claves de nadie en el código).
+name: Resumen semanal de informes
+on:
+  schedule:
+    - cron: "0 7 * * 1"          # los lunes a las 7:00 UTC
+  workflow_dispatch: {}
+permissions:
+  issues: write
+  contents: read
+jobs:
+  resumen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const desde = new Date(Date.now() - 7 * 864e5);
+            const {owner, repo} = context.repo;
+            const incs = await github.paginate(github.rest.issues.listForRepo, {owner, repo, labels: 'informe', state: 'all', per_page: 100});
+            const fallos = [], usos = {}, insts = new Set();
+            const linea = /CHAIN (\d+\.\d+\.\d+) · instalación ([0-9a-f]{10})/g;
+            for (const i of incs) {
+              const coms = await github.paginate(github.rest.issues.listComments, {owner, repo, issue_number: i.number, since: desde.toISOString(), per_page: 100});
+              const textos = coms.map(c => c.body || '');
+              if (new Date(i.created_at) >= desde) textos.push(i.body || '');
+              if (!textos.length) continue;
+              const vers = new Set(), ins = new Set();
+              for (const t of textos) for (const m of t.matchAll(linea)) { vers.add(m[1]); ins.add(m[2]); insts.add(m[2]); }
+              const esFallo = (i.labels || []).some(l => (l.name || l) === 'fallo');
+              if (esFallo) fallos.push({n: i.number, titulo: i.title.replace('[informe] ', ''), veces: textos.length, versiones: [...vers].sort(), instalaciones: ins.size, estado: i.state});
+              else for (const v of vers) { usos[v] = usos[v] || {informes: 0, ins: new Set()}; usos[v].informes += textos.length; ins.forEach(x => usos[v].ins.add(x)); }
+            }
+            fallos.sort((a, b) => b.instalaciones - a.instalaciones || b.veces - a.veces);
+            const sem = new Date().toISOString().slice(0, 10);
+            let cuerpo = `Resumen de los informes de CHAIN de los últimos 7 días (hasta el ${sem}).\n\n`;
+            cuerpo += `**${insts.size}** instalaciones distintas enviaron informes.\n\n## Fallos\n\n`;
+            cuerpo += fallos.length ? '| Fallo | Veces | Instalaciones | Versiones | Estado |\n|---|---|---|---|---|\n' +
+              fallos.map(f => `| #${f.n} ${f.titulo} | ${f.veces} | ${f.instalaciones} | ${f.versiones.join(', ')} | ${f.estado === 'open' ? 'abierto' : 'cerrado'} |`).join('\n') : 'Ninguno esta semana.';
+            cuerpo += '\n\n## Uso por versión\n\n';
+            const vs = Object.keys(usos).sort();
+            cuerpo += vs.length ? '| Versión | Informes | Instalaciones |\n|---|---|---|\n' + vs.map(v => `| ${v} | ${usos[v].informes} | ${usos[v].ins.size} |`).join('\n') : 'Sin informes de uso esta semana.';
+            await github.rest.issues.create({owner, repo, title: `[resumen] Informes de CHAIN hasta el ${sem}`, body: cuerpo, labels: ['resumen']});
