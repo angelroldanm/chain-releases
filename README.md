@@ -51,8 +51,23 @@ Al abrir CHAIN por primera vez sale el **asistente**:
 - **«Te toca».** Si tienes varios proyectos, se turnan: el panel te dice a cuál le toca ahora y cuál va después.
 - **Números en la línea de tiempo.** Cada barra lleva encima el número de su paso. Con dos pasos a la vez, cada uno sale
   sobre el robot que lo trabaja, o dice qué está esperando.
-- **Pasos a la vez.** En cada proyecto eliges cuántos pasos hace CHAIN a la vez en este PC (de 1 a 4). No se pisan:
-  cada paso reserva lo que toca, y lo que usa Unreal va siempre de uno en uno.
+- **Pasos a la vez.** Pones cuántos pasos hace CHAIN a la vez en este PC (el número que quieras, hasta un tope de
+  seguridad de 12) y cada proyecto puede tener el suyo. CHAIN te recomienda cuántos según la cola y lo que te queda de
+  límite, y te avisa si te pasas; nunca cambia tu número solo. No se pisan: cada paso reserva lo que toca, y lo que usa
+  Unreal va siempre de uno en uno.
+- **La ventana del gasto.** Arriba, en «Límite de Claude», pulsa «ver en qué se va». Verás tu semana de Claude en dos
+  partes: lo que gastan los pasos de la cadena (medido) y tus conversaciones con Claude (estimado: el total menos lo que
+  gastaron los pasos), lo que te queda libre y cuándo se renueva, con una frase que te dice si a este ritmo te sobra o
+  llegas al límite antes. Debajo, el gasto día a día y los pasos de más a menos, que puedes agrupar por proyecto, por PC
+  o por papel; pulsa un paso para ver su ficha. Si tu cuenta no da el %, enseña los tokens y los pasos. Lo técnico va
+  plegado en «Ver detalle técnico», donde también puedes apuntar el % a mano.
+- **Mensajes del equipo.** Si tu proyecto tiene archivos de avisos de los demás, una carpeta de mensajes o el buzón del
+  equipo, el botón «Mensajes · N por contestar» de arriba te enseña lo que espera tu respuesta: quién lo manda, cuándo y
+  el texto entero, con «Visto», «Contestado» y «Contestar con Claude». Lo nuevo sale en la línea de avisos y en una
+  notificación de Windows con un sonido corto (como mucho una cada 10 minutos, en el PC donde estás; el sonido se quita
+  en la propia lista). Cuando tu respuesta cita el mensaje, pasa solo a «contestado». CHAIN solo lee esos archivos.
+- **«Para mí».** En la misma ventana, todo lo que tienes que hacer tú: decisiones, lo que te toca de la cola y del
+  equipo, los avisos de CHAIN y lo que te dejan los pasos terminados («Para ti»), cada cosa con su botón.
 - **«Estoy usando Unreal».** Si vas a trabajar tú con Unreal, márcalo en el panel. CHAIN no cierra nunca un Unreal que
   no abrió él: mientras lo usas, sigue programando y revisando, y deja para después solo las pruebas que necesitan
   Unreal. Al quitar la marca (o cerrar tu Unreal), las hace de una en una.
@@ -74,7 +89,9 @@ En CHAIN, el botón **«⚙ CHAIN»** (abajo a la derecha del panel) abre los aj
 - **Orden en el turno:** con varios proyectos, cuál va primero (el 1).
 - **Puerto de su panel:** cada proyecto tiene su panel en su puerto; CHAIN propone uno libre.
 - **Sincronizar con Perforce antes de cada paso:** sí o no. Si falla, el paso sigue igual y el panel lo avisa.
-- **Pasos a la vez en este PC:** de 1 a 4.
+- **Pasos a la vez en este PC:** el que quieras (hasta 12), con lo que CHAIN te recomienda.
+- **Mensajes del equipo:** qué fuentes lee el panel (archivos de avisos, una carpeta de mensajes o el buzón del
+  equipo). Si el proyecto trae archivos de avisos, CHAIN te los propone con «Usar estos avisos»; o «Ninguna fuente».
 - **Carril B:** sí o no. Es un segundo carril que prepara datos y pruebas mientras el principal construye.
 - **Abrir su panel** y **Quitar** (lo quita de la lista; sus archivos siguen).
 
