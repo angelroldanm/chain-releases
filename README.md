@@ -112,6 +112,8 @@ En CHAIN, el botón **«⚙ CHAIN»** (abajo a la derecha del panel) abre los aj
 
 **Novedades → Buscar actualizaciones:** sí o no (ver abajo).
 
+**Informes → Enviar informes de uso y fallos:** sí o no (por defecto, no; ver «Informes de uso y fallos»).
+
 ## Cómo se actualiza
 
 CHAIN mira sola si hay una versión nueva al abrirse y una vez al día. Si la hay, te enseña **«Hay una versión nueva ·
@@ -131,6 +133,41 @@ tenías (si te has saltado varias, todas juntas). Siempre puedes volver a verlas
 
 Sin internet no pasa nada: CHAIN no avisa y sigue como siempre. Si no quieres que busque, desmarca **«Buscar
 actualizaciones»** en Novedades.
+
+## Informes de uso y fallos
+
+La primera vez que abres CHAIN te pregunta **«¿Enviar informes de uso y fallos para mejorar CHAIN?»**, con tres
+botones: **«Sí»**, **«No»** y **«Ver qué se envía»** (el texto exacto que saldría en ese momento). Por defecto no se
+envía nada: sin un «Sí», nada sale de tu PC. Se cambia cuando quieras en la pestaña **Informes**.
+
+Con «Sí», CHAIN prepara como mucho un informe al día y lo guarda primero en tu PC. La primera semana (o siempre, si
+marcas **«Enseñarme cada informe antes de enviarlo»**) te lo enseña antes, con **«Enviar»** y **«No enviar»**. En
+Informes ves los que faltan por enviar y los enviados, tal cual salieron. Llegan como incidencias de este repositorio
+con la etiqueta `informe` (los repetidos se suman a la que ya existe), y si el buzón no responde puedes mandarlo tú
+con **«Enviar por GitHub»** (abre la incidencia ya escrita; hace falta una cuenta de GitHub).
+
+![Informes: el permiso, lo que se envía y lo enviado](img/informes.png)
+
+### Qué datos se envían
+
+- la versión de CHAIN, de Windows y de Python;
+- un número al azar de tu instalación (no del PC), para contar instalaciones sin saber de quién son; en público
+  solo sale su huella;
+- si el PC es el principal o uno extra;
+- los ajustes que usas: pasos a la vez (el que has puesto, el que recomienda CHAIN y si usaste «Usar lo
+  recomendado»), si sincroniza con Perforce antes de cada paso y si usas el carril B (sí o no; sin rutas);
+- cuántos proyectos tienes con y sin Unreal y con y sin Perforce (solo números) y cuántas instalaciones viejas de la
+  cadena se encontraron;
+- cuántos pasos hay hechos, bloqueados, en curso, listos y en espera, y cuánto duraron los de los últimos 7 días;
+- los atascos que detectó el vigilante y si se recuperó solo;
+- si «Actualizar la cadena» de un proyecto acabó bien, las veces que CHAIN iba a abrir una página que no existe y,
+  en un PC extra, las veces que estuvo libre con pasos en «listo» sin cogerlos;
+- los fallos de CHAIN, con su traza **limpia**: solo el archivo de CHAIN, la línea, la función y el tipo de fallo.
+
+**Nunca se envían:** rutas de carpetas, nombres de usuario, de PC, de proyecto, de personas ni de archivos; textos de
+encargos, de la cola ni de los mensajes del equipo; claves, contraseñas, correos ni workspaces de Perforce. Antes de
+guardar un informe, CHAIN lo pasa por el mismo limpiador que revisa cada versión antes de publicarla: si algo
+siguiera pareciendo personal, no lo guarda.
 
 ## Si algo falla
 
