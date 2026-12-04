@@ -75,7 +75,7 @@ Al abrir CHAIN por primera vez sale el **asistente**:
 
 ## Los ajustes, uno por uno
 
-Todo lo de CHAIN está en la **barra de arriba**, como en cualquier programa de Windows: el **menú CHAIN** (Proyectos, Pasos a la vez, Cómo trabajas, Mi ficha) y el **menú Ayuda** (Guía, Ayuda paso a paso, Novedades, Informes y la versión). También con el teclado: **Alt** y las flechas. Un puntito en un menú avisa de algo nuevo (una versión o un informe por revisar).
+Todo lo de CHAIN está en la **barra de arriba**, como en cualquier programa de Windows: el **menú Ajustes** (Proyectos, Pasos a la vez, Cómo trabajas, Mi ficha) y el **menú Ayuda** (Guía, Ayuda paso a paso, Novedades, Informes y la versión). También con el teclado: **Alt** y las flechas. Un puntito en un menú avisa de algo nuevo (una versión o un informe por revisar).
 
 **Proyectos** (de cada proyecto):
 - **Añadir proyecto / Volver a detectar:** busca si el proyecto es de Unreal y si está en Perforce.
@@ -103,7 +103,7 @@ Todo lo de CHAIN está en la **barra de arriba**, como en cualquier programa de 
 
 **Tu IA:** Claude, Gemini u otra. Con Gemini u otra, CHAIN no te pide Claude Code, sus textos dicen el nombre de tu IA y «Preparar para Gemini» deja las reglas de CHAIN también en el `GEMINI.md` del proyecto.
 
-**Menú CHAIN → Mi ficha** (lo mismo que la ficha «Primera vez»; en un PC sin ficha no sale):
+**Menú Ajustes → Mi ficha** (lo mismo que la ficha «Primera vez»; en un PC sin ficha no sale):
 - **Tu área:** programación, interfaz o arte.
 - **DSH:** no (recomendado si no tienes cuenta de DeepSeek) o sí (DSH sube los pasos y los documenta).
 - **Dos PCs:** no, solo este PC (recomendado) o sí (la cadena se reparte entre dos PCs).
