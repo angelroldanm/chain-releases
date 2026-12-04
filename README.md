@@ -101,6 +101,8 @@ En CHAIN, el botón **«⚙ CHAIN»** (abajo a la derecha del panel) abre los aj
 
 **Tu ficha:** **Tu nombre**, **Firma de tu Claude** y **Mis pasos empiezan en**.
 
+**Tu IA:** Claude, Gemini u otra. Con Gemini u otra, CHAIN no te pide Claude Code, sus textos dicen el nombre de tu IA y «Preparar para Gemini» deja las reglas de CHAIN también en el `GEMINI.md` del proyecto.
+
 **En el panel, «Ajustes»** (lo mismo que la ficha «Primera vez»):
 - **Tu área:** programación, interfaz o arte.
 - **DSH:** no (recomendado si no tienes cuenta de DeepSeek) o sí (DSH sube los pasos y los documenta).
@@ -173,6 +175,7 @@ siguiera pareciendo personal, no lo guarda.
 
 - **CHAIN no abre:** vuelve a pasar «Instalar CHAIN» desde el zip. Si sigue, sale un mensaje con la ruta de un archivo
   de registro: pásaselo a quien te dio CHAIN.
+- **«Falta Python, que es lo que mueve el panel»:** pulsa «Instalar Python»; se instala solo para ti, sin ventanas, y el panel arranca solo.
 - **«No encuentro Claude Code»:** instálalo, entra una vez con tu cuenta y pulsa «Buscar» en el aviso; o «Elegir…» y
   señala `claude.exe`.
 - **Perforce no conecta:** en Proyectos, revisa servidor, usuario y workspace y pulsa «Probar». Si no usas Perforce,
