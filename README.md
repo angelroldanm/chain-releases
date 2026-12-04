@@ -164,6 +164,8 @@ con **«Enviar por GitHub»** (abre la incidencia ya escrita; hace falta una cue
 - los atascos que detectó el vigilante y si se recuperó solo;
 - si «Actualizar la cadena» de un proyecto acabó bien, las veces que CHAIN iba a abrir una página que no existe y,
   en un PC extra, las veces que estuvo libre con pasos en «listo» sin cogerlos;
+- cómo llega el % de la semana de Claude: si la línea de estado de Claude Code está puesta y funciona, cuántas horas
+  hace del último dato y si tu cuenta no lo da (sí o no; sin rutas);
 - los fallos de CHAIN, con su traza **limpia**: solo el archivo de CHAIN, la línea, la función y el tipo de fallo.
 
 **Nunca se envían:** rutas de carpetas, nombres de usuario, de PC, de proyecto, de personas ni de archivos; textos de
