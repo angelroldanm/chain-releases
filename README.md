@@ -75,7 +75,7 @@ Al abrir CHAIN por primera vez sale el **asistente**:
 
 ## Los ajustes, uno por uno
 
-Todo lo de CHAIN está en la **barra de arriba**, como en cualquier programa de Windows: el **menú Ajustes** (Proyectos, Pasos a la vez, Cómo trabajas, Mi ficha) y el **menú Ayuda** (Guía, Ayuda paso a paso, Novedades, Informes y la versión). También con el teclado: **Alt** y las flechas. Un puntito en un menú avisa de algo nuevo (una versión o un informe por revisar).
+Todo lo de CHAIN está en la **barra de arriba**, como en cualquier programa de Windows: el **menú Ajustes** (Proyectos, Pasos a la vez, Cómo trabajas, Mi ficha) y el **menú Ayuda** (Guía, Consejos, Ayuda paso a paso, Novedades, Informes y la versión). **Consejos** es una película corta, por capítulos, con ejemplos de qué escribirle a tu IA y qué hace CHAIN después. También con el teclado: **Alt** y las flechas. Un puntito en un menú avisa de algo nuevo (una versión o un informe por revisar).
 
 **Proyectos** (de cada proyecto):
 - **Añadir proyecto / Volver a detectar:** busca si el proyecto es de Unreal y si está en Perforce.
