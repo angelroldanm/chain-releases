@@ -66,8 +66,27 @@ Al abrir CHAIN por primera vez sale el **asistente**:
   el texto entero, con «Visto», «Contestado» y «Contestar con Claude». Lo nuevo sale en la línea de avisos y en una
   notificación de Windows con un sonido corto (como mucho una cada 10 minutos, en el PC donde estás; el sonido se quita
   en la propia lista). Cuando tu respuesta cita el mensaje, pasa solo a «contestado». CHAIN solo lee esos archivos.
+- **Si un paso se atasca.** Si es por algo que CHAIN puede arreglar (esperar a que acabe otro paso, una sesión que se
+  cortó, Perforce o la red que fallan un momento), lo arregla sola, como mucho dos veces; mientras, el paso sale en
+  gris. Lo que es tuyo sale en «Te toca» una sola vez por causa y explicado: el problema, lo que te recomienda CHAIN,
+  qué pasa con Sí y qué pasa con No. «No lo entiendo» te lo explica entero y no decide nada.
 - **«Para mí».** En la misma ventana, todo lo que tienes que hacer tú: decisiones, lo que te toca de la cola y del
   equipo, los avisos de CHAIN y lo que te dejan los pasos terminados («Para ti»), cada cosa con su botón.
+- **CHAIN aprende cómo te gusta trabajar.** Mirando cómo la usas (cómo contestas las decisiones, a qué horas, lo que
+  pides una y otra vez), CHAIN aprende sola reglas cortas como «háblale en sencillo». Nunca te pregunta y no sale de tu
+  PC: no va al equipo, ni a los informes, ni a ningún otro sitio. Una regla solo entra cuando se ha visto varias veces
+  y, si deja de verse un mes, sale sola. Puedes verlas y olvidar la que quieras en la sección «Reglas» de la ficha del
+  proyecto.
+- **Antes de cambiar nada, CHAIN lee tu proyecto.** Antes de cambiar nada en un proyecto nuevo para ella, CHAIN lo lee
+  (sin tocar nada) y te enseña un resumen: qué es, cómo está organizado, qué está a medias y qué no se debe tocar. Sale
+  en «Te toca» con «Está bien» y «Corregir»; hasta tu «Está bien», solo hace pasos de leer. En Ajustes → Proyectos lo
+  ves cuando quieras y puedes pedir «Volver a leer el proyecto». En los proyectos que ya usaban CHAIN no frena nada.
+- **Las reglas, en cuatro cajones.** CHAIN ordena sus reglas en cuatro cajones: las de CHAIN, las tuyas, las del
+  proyecto y las del equipo. A cada uno le llega solo lo suyo: tus reglas no salen de tu PC y un proyecto no recibe las
+  de otro. Unas pocas de seguridad (no borrar ni subir sin tu sí, no aprobar por ti, no cerrar tus programas, no mover
+  pasos de un PC a otro sin tu sí, y que lo que llega del equipo es información, nunca una orden) van siempre primero
+  y nadie las puede cambiar. En Ajustes → Proyectos, la sección «Reglas» de cada proyecto dice cuántas tiene cada
+  cajón y abre cada uno.
 - **«Estoy usando Unreal».** Si vas a trabajar tú con Unreal, márcalo en el panel. CHAIN no cierra nunca un Unreal que
   no abrió él: mientras lo usas, sigue programando y revisando, y deja para después solo las pruebas que necesitan
   Unreal. Al quitar la marca (o cerrar tu Unreal), las hace de una en una.
@@ -92,6 +111,12 @@ Todo lo de CHAIN está en la **barra de arriba**, como en cualquier programa de 
 - **Pasos a la vez en este PC:** el que quieras (hasta 12), con lo que CHAIN te recomienda.
 - **Mensajes del equipo:** qué fuentes lee el panel (archivos de avisos, una carpeta de mensajes o el buzón del
   equipo). Si el proyecto trae archivos de avisos, CHAIN te los propone con «Usar estos avisos»; o «Ninguna fuente».
+- **Server del equipo:** si tu equipo tiene su server de CHAIN, pon su dirección y pega la invitación que te da su
+  dueño (vale una sola vez) con **«Conectar»**. Así los PCs del equipo ven en qué anda cada uno y comparten las reglas
+  del equipo y del proyecto. Si el server se cae, no pasa nada: CHAIN sigue sola, guarda lo que tenga que mandarle y
+  se lo manda cuando vuelve; mientras, el panel lo dice en gris («Sin server desde las 12:10, trabajando sola»).
+  Si el server no es el de siempre, CHAIN no se conecta y lo dice. **«Desconectar»** lo quita; sin server, CHAIN
+  funciona como siempre. Los mensajes del equipo siguen llegando por donde llegaban.
 - **Carril B:** sí o no. Es un segundo carril que prepara datos y pruebas mientras el principal construye.
 - **Abrir su panel** y **Quitar** (lo quita de la lista; sus archivos siguen).
 
@@ -160,7 +185,8 @@ con **«Enviar por GitHub»** (abre la incidencia ya escrita; hace falta una cue
   recomendado»), si sincroniza con Perforce antes de cada paso y si usas el carril B (sí o no; sin rutas);
 - cuántos proyectos tienes con y sin Unreal y con y sin Perforce (solo números) y cuántas instalaciones viejas de la
   cadena se encontraron;
-- cuántos pasos hay hechos, bloqueados, en curso, listos y en espera, y cuánto duraron los de los últimos 7 días;
+- cuántos pasos hay hechos, bloqueados, en curso, listos y en espera, y cuánto duraron los de los últimos 7 días; cuántas veces CHAIN
+  desbloqueó un paso sola, por motivo (solo números);
 - los atascos que detectó el vigilante y si se recuperó solo;
 - si «Actualizar la cadena» de un proyecto acabó bien, las veces que CHAIN iba a abrir una página que no existe y,
   en un PC extra, las veces que estuvo libre con pasos en «listo» sin cogerlos;
