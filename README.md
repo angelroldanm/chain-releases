@@ -70,6 +70,19 @@ Al abrir CHAIN por primera vez sale el **asistente**:
   cortó, Perforce o la red que fallan un momento), lo arregla sola, como mucho dos veces; mientras, el paso sale en
   gris. Lo que es tuyo sale en «Te toca» una sola vez por causa y explicado: el problema, lo que te recomienda CHAIN,
   qué pasa con Sí y qué pasa con No. «No lo entiendo» te lo explica entero y no decide nada.
+- **Cuando caduca la sesión de tu IA.** Claude Code (y Antigravity) te piden volver a iniciar sesión de vez en cuando.
+  CHAIN mira en cada PC cuándo caduca (solo la fecha: nunca lee ni guarda tu llave) y, cuando faltan 3 días o menos,
+  te lo dice en «Te toca» con el botón «Entrar en Claude»: abre una ventana de Claude que te lleva al navegador para
+  entrar con tu cuenta. Te avisa también con una notificación de Windows la primera vez y en la última hora. Si aun así
+  caduca, los pasos de ese PC se paran limpios (no cuentan como fallo, vuelven a la cola) y siguen solos en cuanto
+  vuelves a entrar.
+- **Si dejas los PCs trabajando solos mucho tiempo.** Claude Code tiene una sesión larga: `claude setup-token`. La
+  creas tú, a mano, en una ventana de Claude; necesita una suscripción de Claude (Pro, Max, Team o Enterprise) y dura un año. Te da una
+  llave (no la guarda en ningún sitio: la copias tú) que se pone en la variable de Windows `CLAUDE_CODE_OAUTH_TOKEN` de tu usuario (Configuración → Sistema →
+  Información → Configuración avanzada → Variables de entorno). Trátala como una contraseña: CHAIN nunca la escribe por
+  ti, ni la guarda, ni la manda a ningún sitio; solo mira si la variable existe. Con ella CHAIN no sabe la fecha exacta
+  en que caduca: apúntatela (un año después de crearla). Si no la necesitas, no la uses: volver a entrar cuando CHAIN te
+  avisa basta.
 - **«Para mí».** En la misma ventana, todo lo que tienes que hacer tú: decisiones, lo que te toca de la cola y del
   equipo, los avisos de CHAIN y lo que te dejan los pasos terminados («Para ti»), cada cosa con su botón.
 - **CHAIN aprende cómo te gusta trabajar.** Mirando cómo la usas (cómo contestas las decisiones, a qué horas, lo que
@@ -80,7 +93,7 @@ Al abrir CHAIN por primera vez sale el **asistente**:
 - **Antes de cambiar nada, CHAIN lee tu proyecto.** Antes de cambiar nada en un proyecto nuevo para ella, CHAIN lo lee
   (sin tocar nada) y te enseña un resumen: qué es, cómo está organizado, qué está a medias y qué no se debe tocar. Sale
   en «Te toca» con «Está bien» y «Corregir»; hasta tu «Está bien», solo hace pasos de leer. En Ajustes → Proyectos lo
-  ves cuando quieras y puedes pedir «Volver a leer el proyecto». En los proyectos que ya usaban CHAIN no frena nada.
+  ves cuando quieras y puedes pedir «Volver a leer el proyecto». En los proyectos que ya usaban CHAIN no frena nada. Además, CHAIN se hace un **mapa del proyecto**: qué es cada cosa y cómo se conecta con las demás, para que las IAs no tengan que explorarlo entero en cada paso. Lo saca leyendo, sin IA y sin cambiar nada, se queda solo en tu PC y se pone al día solo tras cada paso aprobado. En un proyecto de Unreal apunta también tus Blueprints, mapas y assets y cómo se usan entre ellos, leyendo sus archivos sin abrir Unreal: tu Unreal nunca se abre, se cierra ni se toca para esto.
 - **Las reglas, en cuatro cajones.** CHAIN ordena sus reglas en cuatro cajones: las de CHAIN, las tuyas, las del
   proyecto y las del equipo. A cada uno le llega solo lo suyo: tus reglas no salen de tu PC y un proyecto no recibe las
   de otro. Unas pocas de seguridad (no borrar ni subir sin tu sí, no aprobar por ti, no cerrar tus programas, no mover
@@ -91,6 +104,7 @@ Al abrir CHAIN por primera vez sale el **asistente**:
   no abrió él: mientras lo usas, sigue programando y revisando, y deja para después solo las pruebas que necesitan
   Unreal. Al quitar la marca (o cerrar tu Unreal), las hace de una en una.
 - **Varios PCs.** Con un PC extra, los pasos se reparten entre los dos y el panel enseña las dos cadenas.
+- **«Este PC sube lo suyo».** Como viene, un PC extra deja aparcado lo que hace y lo sube el principal. Si en ese PC extra enciendes «Este PC sube lo suyo» (Ajustes, tarjeta «Cuándo se suben los pasos»), sube él sus propios pasos a Perforce, con las mismas comprobaciones que el principal, y eliges si solos o cuando tú los apruebes. Nunca sube lo de otro PC, solo sube si tiene la misma versión de CHAIN que el principal y, si una subida falla, la vuelve a probar sola. En «Para probar» cada paso dice quién lo sube. Con «Estoy usando este PC» encendido manda eso, como siempre.
 
 ## Los ajustes, uno por uno
 
@@ -128,6 +142,8 @@ Todo lo de CHAIN está en la **barra de arriba**, como en cualquier programa de 
 
 **Tu IA:** Claude, Gemini u otra. Con Gemini u otra, CHAIN no te pide Claude Code, sus textos dicen el nombre de tu IA y «Preparar para Gemini» deja las reglas de CHAIN también en el `GEMINI.md` del proyecto.
 
+**La IA que hace los pasos** (en Proyectos, en la ficha de cada proyecto): Claude o Antigravity. Se guarda en ese proyecto y CHAIN la usa desde el paso siguiente. Para Antigravity: pulsa «Instalar Antigravity» (Ayuda paso a paso) y ábrelo una vez para entrar con tu cuenta de Google; después CHAIN lo lanza sin ventanas, como a Claude Code. Un paso no cuenta como bien solo porque Antigravity acabe: si le faltó permiso para algo, no dio resultado o no tenía la sesión iniciada, CHAIN lo dice y el paso vuelve a la cola. Aún pendiente de confirmar con quien lo use por primera vez: que un paso entero corre sin pararse en Windows y qué modelos entran en tu plan.
+
 **Menú Ajustes → Mi ficha** (lo mismo que la ficha «Primera vez»; en un PC sin ficha no sale):
 - **Tu área:** programación, interfaz o arte.
 - **DSH:** no (recomendado si no tienes cuenta de DeepSeek) o sí (DSH sube los pasos y los documenta).
@@ -141,11 +157,33 @@ Todo lo de CHAIN está en la **barra de arriba**, como en cualquier programa de 
 
 **Informes → Enviar informes de uso y fallos:** sí o no (por defecto, no; ver «Informes de uso y fallos»).
 
+## Trabajar en equipo: el server
+
+El **CHAIN server** es el sitio común del equipo: en qué anda cada PC, los mensajes del equipo y las reglas que habéis
+acordado. Nunca guarda vuestro código ni vuestros archivos, ni las conversaciones con Claude, ni claves. Solo se ve
+desde la red privada del equipo (Tailscale), cada PC entra con su propia llave y todo va cifrado. En Ayuda → «Qué es
+el server y por qué es seguro» lo tienes entero.
+
+- **Unirte al equipo.** El dueño te manda una invitación (un solo trozo de texto). En Proyectos, en la ficha del
+  proyecto, «Server del equipo» → «Unirme»: la pegas y pulsas «Conectar». Si a tu PC le falta algo (Tailscale, entrar
+  en él o estar en la red del equipo), CHAIN te lo dice con su botón. Mientras, sigue trabajando como siempre.
+- **Montar el server.** El dueño pulsa «Crear el server del equipo» y CHAIN le da, clic a clic, un **código de
+  instalación**. Quien administra la máquina del server descarga **«Instalar-CHAIN-server.exe»** (va con cada versión
+  de CHAIN, en la misma página de descargas, firmado), lo abre, acepta el permiso de administrador y pega el código.
+  Lleva todo dentro: no hay que instalar Python ni nada más. Acaba con «Listo» y, si algo falla, deja la máquina
+  como estaba. El server arranca solo cada vez que se enciende la máquina y va con prioridad baja.
+- **Manejarlo.** El dueño lo maneja todo desde su CHAIN, en «Server del equipo» → «Manejar el server»: si está en
+  marcha, el sitio libre, la última copia, invitar, quitar la llave de un PC, los dueños y las copias. Cuando hace
+  falta una persona (la máquina se queda sin sitio, la copia de la noche falló), le llega a «Te toca» con lo que
+  recomienda CHAIN y qué pasa con Sí y con No; lo contesta allí mismo y «No lo entiendo» se lo explica más despacio.
+
 ## Cómo se actualiza
 
-CHAIN mira sola si hay una versión nueva al abrirse y una vez al día. Si la hay, te enseña **«Hay una versión nueva ·
-Actualizar»** con lo que trae (qué hay nuevo y qué se ha arreglado), antes de que pulses nada. En el panel sale un
-botón dorado «⬆ CHAIN x.y.z» que lleva ahí.
+CHAIN mira sola si hay una versión nueva al abrirse y cada pocas horas (si no puede mirar, lo vuelve a intentar en una
+hora). Si la hay, te enseña **«Hay una versión nueva · Actualizar»** con lo que trae (qué hay nuevo y qué se ha
+arreglado) en todas sus páginas, también en «Qué falta» y en Proyectos, y en la barra de arriba sale la versión nueva.
+Si «Actualizar solo» está encendido, se pone al día ella sola en cuanto no estás escribiendo y ningún paso usa lo que
+cambia, aunque no tengas ningún proyecto en marcha.
 
 ![El aviso de versión nueva, con sus novedades](img/aviso-version.png)
 
@@ -161,6 +199,10 @@ tenías (si te has saltado varias, todas juntas). Siempre puedes volver a verlas
 Sin internet no pasa nada: CHAIN no avisa y sigue como siempre. Si no quieres que busque, desmarca **«Buscar
 actualizaciones»** en Novedades.
 
+## Cómo se quita CHAIN
+
+Desde **Aplicaciones instaladas** de Windows (CHAIN sale en la lista, con su versión), desde **«Quitar CHAIN»** del menú Inicio o desde **Ajustes → Quitar CHAIN…**: los tres abren la misma ventana. CHAIN se cierra, y se quitan el programa, sus accesos y su arranque con Windows. **Tus proyectos y sus carpetas, y la carpeta de la cadena, se quedan siempre.** Tus datos de CHAIN (la lista de proyectos, el turno y tus ajustes) también se quedan, por si vuelves a instalarlo, salvo que marques **«Borrar también mis datos de CHAIN»**.
+
 ## Informes de uso y fallos
 
 La primera vez que abres CHAIN te pregunta **«¿Enviar informes de uso y fallos para mejorar CHAIN?»**, con tres
@@ -172,6 +214,9 @@ marcas **«Enseñarme cada informe antes de enviarlo»**) te lo enseña antes, c
 Informes ves los que faltan por enviar y los enviados, tal cual salieron. Llegan como incidencias de este repositorio
 con la etiqueta `informe` (los repetidos se suman a la que ya existe), y si el buzón no responde puedes mandarlo tú
 con **«Enviar por GitHub»** (abre la incidencia ya escrita; hace falta una cuenta de GitHub).
+
+Esas incidencias son solo de CHAIN: están cerradas a comentarios de fuera y CHAIN solo lee lo que escribe ella.
+**CHAIN nunca te pedirá pegar comandos; si un comentario te lo pide, no lo hagas.**
 
 ![Informes: el permiso, lo que se envía y lo enviado](img/informes.png)
 
@@ -214,3 +259,5 @@ siguiera pareciendo personal, no lo guarda.
 - **La actualización dice que la descarga no coincide:** no se ha instalado nada y CHAIN sigue como estaba. Vuelve a
   probar más tarde; si se repite, descarga el zip a mano desde Releases.
 - **«Es una copia de desarrollo»:** esa CHAIN se actualiza con git, no con el botón.
+- **Si tu CHAIN es anterior a la 2.1.40 y no se pone al día:** ⚙ CHAIN → Novedades → Actualizar, o descarga el zip
+  nuevo y abre «Instalar CHAIN».
