@@ -1,0 +1,40 @@
+# Paso 409: las incidencias de informes de CHAIN son solo de CHAIN. Cada incidencia «informe» o «resumen» se bloquea
+# a colaboradores («lock conversation», motivo off-topic) en cuanto se abre; así solo el buzón de CHAIN (que escribe
+# con permiso del dueño) puede sumarle informes repetidos y nadie de fuera puede dejar comentarios en ellas.
+# Al publicarse (push de este archivo) o a mano (workflow_dispatch) bloquea también las que ya existen.
+# Nunca borra ni edita ningún comentario. Usa solo el GITHUB_TOKEN de la propia Action (sin claves de nadie).
+name: Bloquear incidencias de informes
+on:
+  issues:
+    types: [opened, reopened, labeled]
+  push:
+    branches: [main]
+    paths: [".github/workflows/bloquear-informes.yml"]
+  workflow_dispatch: {}
+permissions:
+  issues: write
+jobs:
+  bloquear:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const {owner, repo} = context.repo;
+            const ETIQUETAS = ['informe', 'resumen'];
+            const nuestra = i => !i.pull_request && (i.labels || []).some(l => ETIQUETAS.includes(l.name || l));
+            let lista;
+            if (context.eventName === 'issues') lista = [context.payload.issue];
+            else {
+              lista = [];
+              for (const e of ETIQUETAS)
+                lista.push(...await github.paginate(github.rest.issues.listForRepo, {owner, repo, labels: e, state: 'all', per_page: 100}));
+            }
+            const hechas = new Set();
+            for (const i of lista) {
+              if (!i || !nuestra(i) || i.locked || hechas.has(i.number)) continue;
+              hechas.add(i.number);
+              await github.rest.issues.lock({owner, repo, issue_number: i.number, lock_reason: 'off-topic'});
+              core.info(`#${i.number} bloqueada`);
+            }
+            core.info(`${hechas.size} incidencias bloqueadas`);
