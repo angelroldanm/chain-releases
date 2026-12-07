@@ -1,6 +1,13 @@
 # Paso 210: resumen semanal de los informes de CHAIN. Agrupa las incidencias «informe» de los últimos 7 días por
 # fallo, versión y número de instalaciones, y abre una incidencia «resumen». Usa solo el GITHUB_TOKEN de la propia
 # Action (sin claves de nadie en el código).
+# Paso 409: solo cuenta lo que escribe CHAIN (el cuerpo o los comentarios con la línea «CHAIN x.y.z · instalación …»
+# y su bloque, o el informe que manda la persona con «Enviar por GitHub») y nunca un texto que traiga órdenes
+# (iex, irm, powershell -c …, curl … | sh, enlaces a ejecutables…), y de los comentarios solo los del dueño del repo
+# (el buzón) o de una Action. Lo demás (comentarios de terceros) se ignora:
+# no se cuenta ni se copia nada de ello al resumen. Nunca borra ni edita ningún comentario.
+# Paso 410: dice cuántas instalaciones van con más de 3 versiones de atraso (la versión más nueva que ha dicho cada
+# instalación esta semana, contra las versiones publicadas). Solo números y versiones: nada de quién es cada una.
 name: Resumen semanal de informes
 on:
   schedule:
@@ -18,19 +25,62 @@ jobs:
           script: |
             const desde = new Date(Date.now() - 7 * 864e5);
             const {owner, repo} = context.repo;
+            // --- Paso 409: qué texto es de CHAIN (igual que informes.es_texto_de_chain) ---
+            const ORDENES = [
+              /\b(?:iex|irm|iwr)\b/i, /invoke-(?:expression|webrequest|restmethod)/i,
+              /\|\s*(?:powershell|pwsh)\b/i, /\b(?:powershell|pwsh)(?:\.exe)?\s+[^\n]*-(?:c|command)\s+[^\n]*(?:https?:\/\/|\$\(|downloadstring)/i,
+              /-(?:e|ec|enc|encodedcommand)\s+[A-Za-z0-9+\/=]{16,}/i, /frombase64string/i, /downloadstring/i,
+              /\bcmd(?:\.exe)?\s+\/[ck]\b[^\n]*(?:https?:\/\/|\bcurl\b|\bbitsadmin\b)/i, /\b(?:curl|wget)\b[^\n]*\|\s*(?:sudo\s+)?(?:ba|z|da)?sh\b/i,
+              /\b(?:ba|z)?sh\s+-c\s+["']?\$\(/i, /\bmshta\b/i, /\bcertutil\b[^\n]*-urlcache/i, /\bbitsadmin\b[^\n]*\/transfer/i,
+              /\bstart-process\b[^\n]*(?:https?:\/\/|-verb\s+runas)/i, /\bwin(?:dows)?\s*\+\s*r\b/i,
+              /https?:\/\/\S+\.(?:exe|msi|bat|cmd|ps1|psm1|vbs|vbe|scr|hta|jar|lnk|com|pif|sh)(?:[?#\s)"'\]>]|$)/i,
+            ];
+            const LINEA = /CHAIN (\d+\.\d+\.\d+) · instalación ([0-9a-f]{10})/g;
+            const RESERVA = /^Informe de uso de CHAIN \(anónimo; la persona lo ha visto antes de enviarlo\)\.\s*```json\n([\s\S]*?)```\s*$/;
+            function deChain(t) {
+              t = String(t || '').replace(/\r\n/g, '\n').replace(/^<!-- chain:[\w.-]+ -->\n/, '').trim();
+              if (!t || ORDENES.some(rx => rx.test(t))) return null;
+              const m = t.match(RESERVA);                 // «Enviar por GitHub»: el informe tal cual
+              if (m) {
+                try {
+                  const inf = JSON.parse(m[1]);
+                  if (inf && inf.formato === 1 && /^\d+\.\d+\.\d+$/.test(String(inf.chain || '')))
+                    return {versiones: [String(inf.chain)], instalaciones: []};
+                } catch (e) { /* no es de CHAIN */ }
+                return null;
+              }
+              const vers = [], ins = [];
+              for (const x of t.matchAll(LINEA)) { vers.push(x[1]); ins.push(x[2]); }
+              if (!vers.length || !/```/.test(t)) return null;
+              return {versiones: vers, instalaciones: ins};
+            }
+            const TITULO = /^\[informe\] (fallo [0-9a-f]{10}: [A-Za-z_]\w{0,59}(?: en [\w.\/<>:-]{1,60})?|uso de CHAIN \d+\.\d+\.\d+|CHAIN \d+\.\d+\.\d+(?: · fallo [0-9a-f]{10})?)$/;
+            const titulo = i => { const m = String(i.title || '').match(TITULO); return m ? m[1] : '(sin título de CHAIN)'; };
+            // ---
             const incs = await github.paginate(github.rest.issues.listForRepo, {owner, repo, labels: 'informe', state: 'all', per_page: 100});
             const fallos = [], usos = {}, insts = new Set();
-            const linea = /CHAIN (\d+\.\d+\.\d+) · instalación ([0-9a-f]{10})/g;
+            const vt = v => String(v).split('.').map(Number);
+            const masNueva = (a, b) => { const x = vt(a), y = vt(b); for (let k = 0; k < 3; k++) if (x[k] !== y[k]) return x[k] > y[k]; return false; };
+            const ultimaDe = {};                          // Paso 410: instalación -> la versión más nueva que ha dicho
+            let ignorados = 0;
             for (const i of incs) {
+              if (i.pull_request) continue;
+              if (!deChain(i.body)) { if (new Date(i.created_at) >= desde) ignorados++; continue; }   // una incidencia que no abrió CHAIN no cuenta
               const coms = await github.paginate(github.rest.issues.listComments, {owner, repo, issue_number: i.number, since: desde.toISOString(), per_page: 100});
-              const textos = coms.map(c => c.body || '');
+              // Paso 409: un comentario solo cuenta si lo escribió el dueño del repo (el buzón) o una Action (bot)
+              const deNosotros = c => c.user && (String(c.user.login || '').toLowerCase() === owner.toLowerCase() || c.user.type === 'Bot');
+              const textos = coms.map(c => deNosotros(c) ? (c.body || '') : '');
               if (new Date(i.created_at) >= desde) textos.push(i.body || '');
-              if (!textos.length) continue;
+              const buenos = [];
+              for (const t of textos) { const d = deChain(t); if (d) buenos.push(d); else ignorados++; }
+              if (!buenos.length) continue;
               const vers = new Set(), ins = new Set();
-              for (const t of textos) for (const m of t.matchAll(linea)) { vers.add(m[1]); ins.add(m[2]); insts.add(m[2]); }
+              for (const d of buenos) { d.versiones.forEach(v => vers.add(v)); d.instalaciones.forEach(x => { ins.add(x); insts.add(x); }); }
+              for (const d of buenos) d.instalaciones.forEach((x, k) => {      // Paso 410: van en pareja con su versión
+                const v = d.versiones[k]; if (v && (!ultimaDe[x] || masNueva(v, ultimaDe[x]))) ultimaDe[x] = v; });
               const esFallo = (i.labels || []).some(l => (l.name || l) === 'fallo');
-              if (esFallo) fallos.push({n: i.number, titulo: i.title.replace('[informe] ', ''), veces: textos.length, versiones: [...vers].sort(), instalaciones: ins.size, estado: i.state});
-              else for (const v of vers) { usos[v] = usos[v] || {informes: 0, ins: new Set()}; usos[v].informes += textos.length; ins.forEach(x => usos[v].ins.add(x)); }
+              if (esFallo) fallos.push({n: i.number, titulo: titulo(i), veces: buenos.length, versiones: [...vers].sort(), instalaciones: ins.size, estado: i.state});
+              else for (const v of vers) { usos[v] = usos[v] || {informes: 0, ins: new Set()}; usos[v].informes += buenos.length; ins.forEach(x => usos[v].ins.add(x)); }
             }
             fallos.sort((a, b) => b.instalaciones - a.instalaciones || b.veces - a.veces);
             const sem = new Date().toISOString().slice(0, 10);
@@ -41,4 +91,28 @@ jobs:
             cuerpo += '\n\n## Uso por versión\n\n';
             const vs = Object.keys(usos).sort();
             cuerpo += vs.length ? '| Versión | Informes | Instalaciones |\n|---|---|---|\n' + vs.map(v => `| ${v} | ${usos[v].informes} | ${usos[v].ins.size} |`).join('\n') : 'Sin informes de uso esta semana.';
-            await github.rest.issues.create({owner, repo, title: `[resumen] Informes de CHAIN hasta el ${sem}`, body: cuerpo, labels: ['resumen']});
+            // Paso 410: las instalaciones atrasadas (más de 3 versiones publicadas por detrás de la última)
+            try {
+              const rels = await github.paginate(github.rest.repos.listReleases, {owner, repo, per_page: 100});
+              const pub = rels.filter(r => !r.draft && !r.prerelease).map(r => String(r.tag_name || '').replace(/^v/i, ''))
+                              .filter(v => /^\d+\.\d+\.\d+$/.test(v));
+              const ult = pub.reduce((a, v) => (!a || masNueva(v, a)) ? v : a, '');
+              const atras = {};
+              let nAtras = 0;
+              for (const v of Object.values(ultimaDe)) {
+                const n = pub.filter(p => masNueva(p, v)).length;
+                if (n > 3) { nAtras++; atras[v] = (atras[v] || 0) + 1; }
+              }
+              const nIns = Object.keys(ultimaDe).length;
+              cuerpo += '\n\n## Instalaciones atrasadas\n\n';
+              cuerpo += !ult ? 'No se han podido leer las versiones publicadas.'
+                : nAtras ? `**${nAtras}** de ${nIns} instalaciones van con más de 3 versiones de atraso (la última es la ${ult}): ` +
+                           Object.keys(atras).sort((a, b) => masNueva(a, b) ? 1 : -1).map(v => `${v} (${atras[v]})`).join(', ') +
+                           '.\n\nSi no se ponen al día solas: ⚙ CHAIN → Novedades → Actualizar, o descargar el zip nuevo y abrir «Instalar CHAIN».'
+                : `Ninguna de las ${nIns} instalaciones va con más de 3 versiones de atraso (la última es la ${ult}).`;
+            } catch (e) { cuerpo += '\n\n## Instalaciones atrasadas\n\nNo se han podido leer las versiones publicadas.'; }
+            if (ignorados) cuerpo += `\n\n_${ignorados} textos sin el formato de CHAIN no se han contado._`;
+            cuerpo += '\n\nCHAIN nunca te pedirá pegar comandos; si un comentario te lo pide, no lo hagas.';
+            const n = await github.rest.issues.create({owner, repo, title: `[resumen] Informes de CHAIN hasta el ${sem}`, body: cuerpo, labels: ['resumen']});
+            // Paso 409: bloqueada al momento (lo que abre el GITHUB_TOKEN no despierta la Action de bloquear)
+            await github.rest.issues.lock({owner, repo, issue_number: n.data.number, lock_reason: 'off-topic'});
