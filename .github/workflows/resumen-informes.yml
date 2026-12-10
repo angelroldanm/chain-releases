@@ -44,7 +44,7 @@ jobs:
               if (m) {
                 try {
                   const inf = JSON.parse(m[1]);
-                  if (inf && inf.formato === 1 && /^\d+\.\d+\.\d+$/.test(String(inf.chain || '')))
+                  if (inf && Number.isSafeInteger(inf.formato) && inf.formato >= 1 && /^\d+\.\d+\.\d+$/.test(String(inf.chain || '')))
                     return {versiones: [String(inf.chain)], instalaciones: []};
                 } catch (e) { /* no es de CHAIN */ }
                 return null;
