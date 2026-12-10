@@ -54,7 +54,9 @@ Al abrir CHAIN por primera vez sale el **asistente**:
 - **Pasos a la vez.** Pones cuántos pasos hace CHAIN a la vez en este PC (el número que quieras, hasta un tope de
   seguridad de 12) y cada proyecto puede tener el suyo. CHAIN te recomienda cuántos según la cola y lo que te queda de
   límite, y te avisa si te pasas; nunca cambia tu número solo. No se pisan: cada paso reserva lo que toca, y lo que usa
-  Unreal va siempre de uno en uno.
+  Unreal va siempre de uno en uno. Si un paso necesita Unreal y está ocupado, espera sin gastar; ya no se corta: espera
+  en gris («espera a Unreal») sin abrir la IA y arranca solo cuando se suelta, y los pasos con Unreal entran de uno en
+  uno según la memoria libre del PC.
 - **La ventana del gasto.** Arriba, en «Límite de Claude», pulsa «ver en qué se va». Verás tu semana de Claude en dos
   partes: lo que gastan los pasos de la cadena (medido) y tus conversaciones con Claude (estimado: el total menos lo que
   gastaron los pasos), lo que te queda libre y cuándo se renueva, con una frase que te dice si a este ritmo te sobra o
@@ -198,6 +200,21 @@ tenías (si te has saltado varias, todas juntas). Siempre puedes volver a verlas
 
 Sin internet no pasa nada: CHAIN no avisa y sigue como siempre. Si no quieres que busque, desmarca **«Buscar
 actualizaciones»** en Novedades.
+
+## La clave de activación
+
+La **clave de activación** es un texto largo (empieza por «CHAIN-») que dice que CHAIN puede trabajar en **un PC
+concreto**. **Hoy CHAIN no la pide**: funciona igual con ella o sin ella; si te la dan, puedes pegarla ya.
+
+- **Cómo se activa.** En **Ajustes → Clave de activación** sale el código de este PC (por ejemplo **AB12-CD34-EF56-GH78**)
+  con su botón **Copiar**. Se lo pasas a quien te da CHAIN, te devuelve la clave, la pegas en el recuadro y pulsas
+  **Activar**. Si vale, se guarda y no se vuelve a pedir.
+- **Sin internet funciona igual.** CHAIN comprueba la clave en tu PC, sin conectarse a nada.
+- **Si no vale**, lo dice en sencillo: es de otro PC, está caducada o está mal copiada (falta o sobra algún trozo).
+- **Cada PC lleva la suya.** Si en el equipo Alfa hay dos PCs, cada uno pega la clave hecha con su propio código.
+- **Licencias.** Solo en el PC que crea las claves sale **Ajustes → Licencias**: se pega el código de un PC, a quién (por
+  ejemplo «Persona, equipo Beta»), el tipo y la caducidad, y **Crear clave** la deja copiada. Ahí está la lista de las
+  creadas, con **Anular**, y el botón para guardar una copia de seguridad de la llave en un USB.
 
 ## Cómo se quita CHAIN
 
