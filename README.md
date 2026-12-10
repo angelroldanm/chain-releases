@@ -207,14 +207,11 @@ La **clave de activación** es un texto largo (empieza por «CHAIN-») que dice 
 concreto**. **Hoy CHAIN no la pide**: funciona igual con ella o sin ella; si te la dan, puedes pegarla ya.
 
 - **Cómo se activa.** En **Ajustes → Clave de activación** sale el código de este PC (por ejemplo **AB12-CD34-EF56-GH78**)
-  con su botón **Copiar**. Se lo pasas a quien te da CHAIN, te devuelve la clave, la pegas en el recuadro y pulsas
+  con su botón **Copiar**. Se lo pasas a quien te da CHAIN y, cuando tengas tu clave, la pegas en el recuadro y pulsas
   **Activar**. Si vale, se guarda y no se vuelve a pedir.
 - **Sin internet funciona igual.** CHAIN comprueba la clave en tu PC, sin conectarse a nada.
 - **Si no vale**, lo dice en sencillo: es de otro PC, está caducada o está mal copiada (falta o sobra algún trozo).
-- **Cada PC lleva la suya.** Si en el equipo Alfa hay dos PCs, cada uno pega la clave hecha con su propio código.
-- **Licencias.** Solo en el PC que crea las claves sale **Ajustes → Licencias**: se pega el código de un PC, a quién (por
-  ejemplo «Persona, equipo Beta»), el tipo y la caducidad, y **Crear clave** la deja copiada. Ahí está la lista de las
-  creadas, con **Anular**, y el botón para guardar una copia de seguridad de la llave en un USB.
+- **Cada PC lleva la suya.** Si en el equipo Alfa hay dos PCs, cada uno pega la suya.
 
 ## Cómo se quita CHAIN
 
