@@ -47,7 +47,8 @@ Al abrir CHAIN por primera vez sale el **asistente**:
   las va cogiendo por orden.
 - **El panel.** Arriba, el paso en curso, cuánto lleva y cuándo acabará la cola. En medio, **la cadena**: cada robot es
   un papel (preparar, explorar, montar, probar, revisar…) y se enciende el que está trabajando. Abajo, la **línea de
-  tiempo**: lo hecho, lo que va ahora (raya naranja) y la previsión de lo que viene.
+  tiempo**: lo hecho, lo que va ahora (raya naranja) y la previsión de lo que viene. Si un PC está compilando el
+  proyecto, al lado de su nombre pone para qué y por dónde va («Compilando para subir · 513/612 · 6 min»).
 - **«Te toca».** Si tienes varios proyectos, se turnan: el panel te dice a cuál le toca ahora y cuál va después.
 - **Números en la línea de tiempo.** Cada barra lleva encima el número de su paso. Con dos pasos a la vez, cada uno sale
   sobre el robot que lo trabaja, o dice qué está esperando.
