@@ -251,6 +251,9 @@ Esas incidencias son solo de CHAIN: están cerradas a comentarios de fuera y CHA
   en un PC extra, las veces que estuvo libre con pasos en «listo» sin cogerlos;
 - cómo llega el % de la semana de Claude: si la línea de estado de Claude Code está puesta y funciona, cuántas horas
   hace del último dato y si tu cuenta no lo da (sí o no; sin rutas);
+- si acabas de empezar: si la IA que hace los pasos está instalada y con tu sesión, si el lanzador está en marcha,
+  si CHAIN ya ha leído tus proyectos, cuántos días llevan sin ningún paso y qué consejo de «para empezar» te ha
+  salido (sí o no, palabras fijas y números; sin rutas ni nombres);
 - los fallos de CHAIN, con su traza **limpia**: solo el archivo de CHAIN, la línea, la función y el tipo de fallo.
 
 **Nunca se envían:** rutas de carpetas, nombres de usuario, de PC, de proyecto, de personas ni de archivos; textos de
