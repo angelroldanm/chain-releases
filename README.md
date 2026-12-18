@@ -41,6 +41,17 @@ Al abrir CHAIN por primera vez sale el **asistente**:
 
 ![El asistente: Proyectos, con datos de ejemplo](img/proyectos.png)
 
+**La frase para tu IA.** En Ayuda paso a paso, en «Su proyecto de Claude» (o «Tu IA»), **«Copiar frase»** te da una
+frase corta para pegar una sola vez en las instrucciones del proyecto de tu chat. Se basta sola: lleva dentro lo
+imprescindible (no borrar, subir ni aprobar nada sin tu sí, horas y estado solo de lo real, no inventar) y le dice a tu
+IA qué hacer si llega a los archivos de tu PC, si tiene el conector de CHAIN o si no tiene ninguno de los dos. Así vale
+en cualquier chat, también en la nube. Si cambian esas reglas, Ayuda paso a paso te avisa para copiarla otra vez.
+
+**«Copiar reglas completas»** copia el texto entero de las reglas de CHAIN para el chat del proyecto, para pegarlo en
+las instrucciones de un proyecto de chat en la nube (sirve con cualquier IA). Y con **«Conectar con tu IA»** tu IA lee
+las reglas y el Mapa sola; en los chats en la nube eso solo llega si la app de escritorio de Claude está abierta y
+conectada a tu PC.
+
 ## El día a día
 
 - **La cola.** Es la lista de tareas. Cada tarea es un **paso**, con un número. Las nuevas entran en la cola y CHAIN
