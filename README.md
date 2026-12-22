@@ -266,6 +266,8 @@ Esas incidencias son solo de CHAIN: están cerradas a comentarios de fuera y CHA
 - si acabas de empezar: si la IA que hace los pasos está instalada y con tu sesión, si el lanzador está en marcha,
   si CHAIN ya ha leído tus proyectos, cuántos días llevan sin ningún paso y qué consejo de «para empezar» te ha
   salido (sí o no, palabras fijas y números; sin rutas ni nombres);
+- qué modelos de Claude han salido sin precio en la tabla de CHAIN y en cuántas sesiones (el nombre del modelo y un
+  número, una vez por modelo);
 - los fallos de CHAIN, con su traza **limpia**: solo el archivo de CHAIN, la línea, la función y el tipo de fallo.
 
 **Nunca se envían:** rutas de carpetas, nombres de usuario, de PC, de proyecto, de personas ni de archivos; textos de
