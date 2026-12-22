@@ -205,8 +205,8 @@ Al pulsar **«Actualizar»**, CHAIN descarga la versión nueva, comprueba que ha
 se cierra un momento, se instala encima y se vuelve a abrir. **Tus proyectos, la cola, tu ficha y tus ajustes se
 quedan como estaban**, y si la cadena estaba haciendo un paso, no se corta: se reinicia cuando acaba.
 
-La primera vez que abres CHAIN después de actualizar sale **«Qué ha cambiado»**, con las novedades desde la versión que
-tenías (si te has saltado varias, todas juntas). Siempre puedes volver a verlas en **Novedades**.
+La primera vez que abres CHAIN después de actualizar sale la ventana **«Novedades»**, con lo que ha cambiado desde la
+versión que tenías (si te has saltado varias, todas juntas). Siempre puedes volver a verlas en **Novedades**.
 
 ![Novedades y el ajuste «Buscar actualizaciones»](img/novedades.png)
 
