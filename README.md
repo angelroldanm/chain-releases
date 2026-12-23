@@ -13,8 +13,7 @@ qué viene después y cuándo acabará la cola.
 - **Claude Code** instalado y una **cuenta de Claude** con la que hayas entrado en Claude Code al menos una vez.
 - **Opcional: Perforce.** Si tu proyecto está en Perforce, CHAIN baja lo nuevo antes de cada paso y deja cada paso en
   su propio grupo de cambios (sin subirlo). Sin Perforce también funciona.
-- **Opcional: DeepSeek.** Con una cuenta de DeepSeek, un ayudante (DSH) sube los pasos aprobados y los documenta.
-  Sin él, lo haces tú o tu Claude.
+- **Opcional: DeepSeek.** Con una cuenta de DeepSeek, la **IA de apoyo** sube los pasos aprobados y los documenta. Sin ella, lo haces tú o tu Claude.
 
 ## Cómo se instala
 
@@ -32,20 +31,14 @@ Al abrir CHAIN por primera vez sale el **asistente**:
 
 1. **¿Este PC es el principal o un PC extra?** El principal es el que lleva la cola. Un PC extra ayuda al principal
    con algunos pasos: solo hay que decirle cómo se llama y dónde está el principal en la red.
-2. **Tu ficha:** tu nombre, cómo firma tu Claude y en qué número empiezan tus pasos (si sois varios, cada persona usa
-   su tramo de números para que no choquen).
-3. **Añadir proyecto:** eliges la carpeta de tu proyecto. CHAIN mira solo si es de Unreal y si está en Perforce, te
-   enseña lo que ha detectado y lo guardas. Si algo no lo puede saber, te pregunta.
-4. **Ayuda paso a paso:** te dice qué le falta a cada proyecto para que la cadena trabaje con él y lo hace por ti
-   cuando puede.
+2. **Quién eres:** tu nombre, tu IA y cómo firma. Se pide la primera vez y luego está en el menú Ajustes, en «Tú y tu IA». Es lo mismo en todos tus proyectos.
+3. **Añadir proyecto:** eliges la carpeta de tu proyecto. CHAIN te enseña lo que ha visto (su nombre, qué es, dónde se
+   guarda y quién trabaja) y pulsas «Crear proyecto». Solo te pregunta lo que no ha podido saber. Luego lo lee, sin tocar nada.
+4. **Algo no funciona** (menú Ayuda): te dice qué le falta a cada proyecto para que la cadena trabaje con él y lo hace por ti cuando puede.
 
-![El asistente: Proyectos, con datos de ejemplo](img/proyectos.png)
+![Mis proyectos, con datos de ejemplo](img/proyectos.png)
 
-**La frase para tu IA.** En Ayuda paso a paso, en «Su proyecto de Claude» (o «Tu IA»), **«Copiar frase»** te da una
-frase corta para pegar una sola vez en las instrucciones del proyecto de tu chat. Se basta sola: lleva dentro lo
-imprescindible (no borrar, subir ni aprobar nada sin tu sí, horas y estado solo de lo real, no inventar) y le dice a tu
-IA qué hacer si llega a los archivos de tu PC, si tiene el conector de CHAIN o si no tiene ninguno de los dos. Así vale
-en cualquier chat, también en la nube. Si cambian esas reglas, Ayuda paso a paso te avisa para copiarla otra vez.
+**La frase para tu IA.** En Ayuda → Algo no funciona, en «Su proyecto de Claude» (o «Tu IA»), **«Copiar frase»** te da una frase corta para pegar una sola vez en las instrucciones del proyecto de tu chat. Se basta sola: lleva dentro lo imprescindible (no borrar, subir ni aprobar nada sin tu sí, horas y estado solo de lo real, no inventar) y le dice a tu IA qué hacer si llega a los archivos de tu PC, si tiene el conector de CHAIN o si no tiene ninguno de los dos. Así vale en cualquier chat, también en la nube. Si cambian esas reglas, ahí mismo te avisa para copiarla otra vez.
 
 **«Copiar reglas completas»** copia el texto entero de las reglas de CHAIN para el chat del proyecto, para pegarlo en
 las instrucciones de un proyecto de chat en la nube (sirve con cualquier IA). Y con **«Conectar con tu IA»** tu IA lee
@@ -60,6 +53,8 @@ conectada a tu PC.
   un papel (preparar, explorar, montar, probar, revisar…) y se enciende el que está trabajando. Abajo, la **línea de
   tiempo**: lo hecho, lo que va ahora (raya naranja) y la previsión de lo que viene. Si un PC está compilando el
   proyecto, al lado de su nombre pone para qué y por dónde va («Compilando para subir · 513/612 · 6 min»).
+- **Pausar un proyecto.** En su panel, pulsa «Pausar» con su nombre: no empieza ningún paso nuevo y lo que está en marcha
+  acaba. Los demás proyectos siguen. Se reanuda con el mismo botón.
 - **«Te toca».** Si tienes varios proyectos, se turnan: el panel te dice a cuál le toca ahora y cuál va después.
 - **Números en la línea de tiempo.** Cada barra lleva encima el número de su paso. Con dos pasos a la vez, cada uno sale
   sobre el robot que lo trabaja, o dice qué está esperando.
@@ -102,41 +97,34 @@ conectada a tu PC.
 - **CHAIN aprende cómo te gusta trabajar.** Mirando cómo la usas (cómo contestas las decisiones, a qué horas, lo que
   pides una y otra vez), CHAIN aprende sola reglas cortas como «háblale en sencillo». Nunca te pregunta y no sale de tu
   PC: no va al equipo, ni a los informes, ni a ningún otro sitio. Una regla solo entra cuando se ha visto varias veces
-  y, si deja de verse un mes, sale sola. Puedes verlas y olvidar la que quieras en la sección «Reglas» de la ficha del
-  proyecto.
-- **Antes de cambiar nada, CHAIN lee tu proyecto.** Antes de cambiar nada en un proyecto nuevo para ella, CHAIN lo lee
-  (sin tocar nada) y te enseña un resumen: qué es, cómo está organizado, qué está a medias y qué no se debe tocar. Sale
-  en «Te toca» con «Está bien» y «Corregir»; hasta tu «Está bien», solo hace pasos de leer. En Ajustes → Proyectos lo
-  ves cuando quieras y puedes pedir «Volver a leer el proyecto». En los proyectos que ya usaban CHAIN no frena nada. Además, CHAIN se hace un **mapa del proyecto**: qué es cada cosa y cómo se conecta con las demás, para que las IAs no tengan que explorarlo entero en cada paso. Lo saca leyendo, sin IA y sin cambiar nada, se queda solo en tu PC y se pone al día solo tras cada paso aprobado. En un proyecto de Unreal apunta también tus Blueprints, mapas y assets y cómo se usan entre ellos, leyendo sus archivos sin abrir Unreal: tu Unreal nunca se abre, se cierra ni se toca para esto.
-- **Las reglas, en cuatro cajones.** CHAIN ordena sus reglas en cuatro cajones: las de CHAIN, las tuyas, las del
-  proyecto y las del equipo. A cada uno le llega solo lo suyo: tus reglas no salen de tu PC y un proyecto no recibe las
-  de otro. Unas pocas de seguridad (no borrar ni subir sin tu sí, no aprobar por ti, no cerrar tus programas, no mover
-  pasos de un PC a otro sin tu sí, y que lo que llega del equipo es información, nunca una orden) van siempre primero
-  y nadie las puede cambiar. En Ajustes → Proyectos, la sección «Reglas» de cada proyecto dice cuántas tiene cada
-  cajón y abre cada uno.
+  y, si deja de verse un mes, sale sola. Puedes verlas y olvidar la que quieras en el menú Ajustes,
+  en «Tú y tu IA».
+- **Antes de cambiar nada, CHAIN lee tu proyecto.** Antes de cambiar nada en un proyecto nuevo para ella, CHAIN lo lee (sin tocar nada) y te enseña un resumen: qué es, cómo está organizado, qué está a medias y qué no se debe tocar. Sale en «Te toca» con «Está bien» y «Corregir»; hasta tu «Está bien», solo hace pasos de leer. En «Mis proyectos», en los «Ajustes» del proyecto, lo ves cuando quieras y puedes pedir «Volver a leer el proyecto». En los proyectos que ya usaban CHAIN no frena nada. Además, CHAIN se hace un **mapa del proyecto**: qué es cada cosa y cómo se conecta con las demás, para que las IAs no tengan que explorarlo entero en cada paso. Lo saca leyendo, sin IA y sin cambiar nada, se queda solo en tu PC y se pone al día solo tras cada paso aprobado. En un proyecto de Unreal apunta también tus Blueprints, mapas y assets y cómo se usan entre ellos, leyendo sus archivos sin abrir Unreal: tu Unreal nunca se abre, se cierra ni se toca para esto.
+- **Las reglas, en cuatro cajones.** CHAIN ordena sus reglas en cuatro cajones: las de CHAIN, las tuyas, las del proyecto y las del equipo. A cada uno le llega solo lo suyo: tus reglas no salen de tu PC y un proyecto no recibe las de otro. Unas pocas de seguridad (no borrar ni subir sin tu sí, no aprobar por ti, no cerrar tus programas, no mover pasos de un PC a otro sin tu sí, y que lo que llega del equipo es información, nunca una orden) van siempre primero y nadie las puede cambiar. En los ajustes de cada proyecto, «Reglas» dice cuántas tiene cada cajón y abre cada uno.
 - **«Estoy usando Unreal».** Si vas a trabajar tú con Unreal, márcalo en el panel. CHAIN no cierra nunca un Unreal que
   no abrió él: mientras lo usas, sigue programando y revisando, y deja para después solo las pruebas que necesitan
   Unreal. Al quitar la marca (o cerrar tu Unreal), las hace de una en una.
 - **Varios PCs.** Con un PC extra, los pasos se reparten entre los dos y el panel enseña las dos cadenas.
-- **«Este PC sube lo suyo».** Como viene, un PC extra deja aparcado lo que hace y lo sube el principal. Si en ese PC extra enciendes «Este PC sube lo suyo» (Ajustes, tarjeta «Cuándo se suben los pasos»), sube él sus propios pasos a Perforce, con las mismas comprobaciones que el principal, y eliges si solos o cuando tú los apruebes. Nunca sube lo de otro PC, solo sube si tiene la misma versión de CHAIN que el principal y, si una subida falla, la vuelve a probar sola. En «Para probar» cada paso dice quién lo sube. Con «Estoy usando este PC» encendido manda eso, como siempre.
+- **«Este PC sube lo suyo».** Como viene, un PC extra deja aparcado lo que hace y lo sube el principal. Si en ese PC extra enciendes «Este PC sube lo suyo» (en los «Ajustes» del proyecto, en «Cuando se acaba un paso»), sube él sus propios pasos a Perforce, con las mismas comprobaciones que el principal, y eliges si solos o cuando tú los apruebes. Nunca sube lo de otro PC, solo sube si tiene la misma versión de CHAIN que el principal y, si una subida falla, la vuelve a probar sola. En «Para probar» cada paso dice quién lo sube. Con «Estoy usando este PC» encendido manda eso, como siempre.
 
 ## Los ajustes, uno por uno
 
-Todo lo de CHAIN está en la **barra de arriba**, como en cualquier programa de Windows: el **menú Ajustes** (Proyectos, Pasos a la vez, Cómo trabajas, Mi ficha) y el **menú Ayuda** (Guía, Consejos, Ayuda paso a paso, Novedades, Informes y la versión). **Consejos** es una película corta, por capítulos, con ejemplos de qué escribirle a tu IA y qué hace CHAIN después. También con el teclado: **Alt** y las flechas. Un puntito en un menú avisa de algo nuevo (una versión o un informe por revisar).
+Todo lo de CHAIN está en la **barra de arriba**, como en cualquier programa de Windows: el **menú Ajustes** (Tú y tu IA, Este PC, Almacenamiento, Activación y Quitar CHAIN; dentro de un panel, también los ajustes de ese proyecto), el **menú Ayuda** (Guía, Consejos, Conectar con tu IA, Algo no funciona, Novedades, Informes y la versión) y **«Mis proyectos»**, que lleva a la lista (con «Ver todos juntos»). **Consejos** es una película corta, por capítulos, con ejemplos de qué escribirle a tu IA y qué hace CHAIN después. También con el teclado: **Alt** y las flechas. Un puntito en un menú avisa de algo nuevo (una versión o un informe por revisar).
 
-**Proyectos** (de cada proyecto):
-- **Añadir proyecto / Volver a detectar:** busca si el proyecto es de Unreal y si está en Perforce.
+**Mis proyectos** (de cada proyecto):
+
+- **Ajustes:** cada proyecto tiene su botón «Ajustes», con todo lo suyo en una pantalla. Se guarda al pulsar y se puede deshacer.
+- **Añadir proyecto / Volver a mirar la carpeta:** CHAIN mira qué es el proyecto y dónde se guarda. Al añadirlo, «Cancelar» no deja nada hecho y, si algo falla, todo sigue como estaba.
 - **Dónde guarda CHAIN las cosas:** cada proyecto guarda sus datos (ficha, cola, relevos, panel) en su propia carpeta
   `.chain`, dentro del proyecto. Un proyecto nuevo nunca crea la carpeta de otro. Al instalar una versión nueva, CHAIN
   copia solo lo que ya tenías en un sitio antiguo, comprueba que está todo y te avisa; la carpeta vieja no se borra
   hasta que pulsas «Borrar» en ese aviso.
 - **Turno:** los turnos de los proyectos van seguidos (1, 2, 3…); si quitas uno, los demás se corren solos.
-- **Perforce:** servidor, usuario y workspace, con **«Probar»** para comprobar que conecta; o **«este proyecto va sin
-  Perforce»**.
+- **Perforce:** servidor, usuario y workspace, con **«Probar»** para comprobar que conecta; o **«Este proyecto no lo usa»**, en «Volver a mirar la carpeta».
 - **Orden en el turno:** con varios proyectos, cuál va primero (el 1).
 - **Puerto de su panel:** cada proyecto tiene su panel en su puerto; CHAIN propone uno libre.
-- **Sincronizar con Perforce antes de cada paso:** sí o no. Si falla, el paso sigue igual y el panel lo avisa.
-- **Pasos a la vez en este PC:** el que quieras (hasta 12), con lo que CHAIN te recomienda.
+- **Bajar lo nuevo antes de cada paso:** sí o no. Si falla, el paso sigue igual y el panel lo avisa.
+- **Pasos a la vez:** el que quieras (hasta 12), con lo que CHAIN te recomienda.
 - **Mensajes del equipo:** qué fuentes lee el panel (archivos de avisos, una carpeta de mensajes o el buzón del
   equipo). Si el proyecto trae archivos de avisos, CHAIN te los propone con «Usar estos avisos»; o «Ninguna fuente».
 - **Server del equipo:** si tu equipo tiene su server de CHAIN, pon su dirección y pega la invitación que te da su
@@ -145,27 +133,28 @@ Todo lo de CHAIN está en la **barra de arriba**, como en cualquier programa de 
   se lo manda cuando vuelve; mientras, el panel lo dice en gris («Sin server desde las 12:10, trabajando sola»).
   Si el server no es el de siempre, CHAIN no se conecta y lo dice. **«Desconectar»** lo quita; sin server, CHAIN
   funciona como siempre. Los mensajes del equipo siguen llegando por donde llegaban.
-- **Carril B:** sí o no. Es un segundo carril que prepara datos y pruebas mientras el principal construye.
+- **Adelantar las pruebas:** sí o no. Es un segundo carril que prepara datos y pruebas mientras el principal construye.
 - **Abrir su panel** y **Quitar** (lo quita de la lista; sus archivos siguen).
 
-**Este PC:**
+**Este PC:** (menú Ajustes → Este PC)
 - **Principal o PC extra**, **Nombre de este PC** y **PC principal en la red** (solo si es un PC extra).
 - **Claude Code:** dónde está. CHAIN lo busca solo; si no lo encuentra, **«Buscar»** o **«Elegir…»**.
 
-**Tu ficha:** **Tu nombre**, **Firma de tu Claude** y **Mis pasos empiezan en**.
+**Tú y tu IA** (menú Ajustes): **Tu nombre** y la **Firma de tu IA**, los mismos en todos tus proyectos; el **Límite de Claude** (esperar o gastarlo entero) y **lo que CHAIN ha aprendido de ti**, para verlo y olvidar lo que quieras.
 
 **Tu IA:** Claude, Gemini u otra. Con Gemini u otra, CHAIN no te pide Claude Code, sus textos dicen el nombre de tu IA y «Preparar para Gemini» deja las reglas de CHAIN también en el `GEMINI.md` del proyecto.
 
-**La IA que hace los pasos** (en Proyectos, en la ficha de cada proyecto): Claude o Antigravity. Se guarda en ese proyecto y CHAIN la usa desde el paso siguiente. Para Antigravity: pulsa «Instalar Antigravity» (Ayuda paso a paso) y ábrelo una vez para entrar con tu cuenta de Google; después CHAIN lo lanza sin ventanas, como a Claude Code. Un paso no cuenta como bien solo porque Antigravity acabe: si le faltó permiso para algo, no dio resultado o no tenía la sesión iniciada, CHAIN lo dice y el paso vuelve a la cola. Aún pendiente de confirmar con quien lo use por primera vez: que un paso entero corre sin pararse en Windows y qué modelos entran en tu plan.
+**La IA que hace los pasos** (en los ajustes de cada proyecto): Claude o Antigravity. Se guarda en ese proyecto y CHAIN la usa desde el paso siguiente. Para Antigravity: pulsa «Instalar Antigravity» (Ayuda → Algo no funciona) y ábrelo una vez para entrar con tu cuenta de Google; después CHAIN lo lanza sin ventanas, como a Claude Code. Un paso no cuenta como bien solo porque Antigravity acabe: si le faltó permiso para algo, no dio resultado o no tenía la sesión iniciada, CHAIN lo dice y el paso vuelve a la cola. Aún pendiente de confirmar con quien lo use por primera vez: que un paso entero corre sin pararse en Windows y qué modelos entran en tu plan.
 
-**Menú Ajustes → Mi ficha** (lo mismo que la ficha «Primera vez»; en un PC sin ficha no sale):
-- **Tu área:** programación, interfaz o arte.
-- **DSH:** no (recomendado si no tienes cuenta de DeepSeek) o sí (DSH sube los pasos y los documenta).
-- **Dos PCs:** no, solo este PC (recomendado) o sí (la cadena se reparte entre dos PCs).
-- **Cuándo se suben los pasos:** «Cuando yo los apruebe» (recomendado) o «Solos», cuando el revisor dice que se
-  puede entregar.
+**Almacenamiento** (menú Ajustes): qué ocupa cada proyecto, cuánto queda en el disco y qué se puede quitar. CHAIN lo mide una vez al día, y nada de lo tuyo se borra sin tu sí.
 
-**Cómo trabajas:** lo que tu Claude tiene que saber de ti en cada proyecto (se apunta una vez, en el panel).
+**Los ajustes de un proyecto** (el botón «Ajustes» en «Mis proyectos» o, dentro de su panel, el botón «Ajustes de» ese proyecto, que también está en el menú Ajustes). Solo cambian ese proyecto:
+
+- **Tu parte** (si trabajas en equipo): programación, interfaz o arte, y en qué número empiezan tus pasos, para que no choquen con los de otra persona.
+- **IA de apoyo (DeepSeek):** no (recomendado si no tienes cuenta de DeepSeek) o sí (sube los pasos y los documenta).
+- **Adelantar las pruebas:** prepara las pruebas mientras se hace el paso.
+- **¿En qué PCs se trabaja?:** «Solo este PC» (recomendado) o «Este y otro PC» (la cadena se reparte entre los dos).
+- **¿Cuándo se sube?:** «Cuando yo los apruebe» (recomendado) o «Solos», cuando el revisor dice que se puede entregar.
 
 **Novedades → Buscar actualizaciones:** sí o no (ver abajo).
 
@@ -178,9 +167,7 @@ acordado. Nunca guarda vuestro código ni vuestros archivos, ni las conversacion
 desde la red privada del equipo (Tailscale), cada PC entra con su propia llave y todo va cifrado. En Ayuda → «Qué es
 el server y por qué es seguro» lo tienes entero.
 
-- **Unirte al equipo.** El dueño te manda una invitación (un solo trozo de texto). En Proyectos, en la ficha del
-  proyecto, «Server del equipo» → «Unirme»: la pegas y pulsas «Conectar». Si a tu PC le falta algo (Tailscale, entrar
-  en él o estar en la red del equipo), CHAIN te lo dice con su botón. Mientras, sigue trabajando como siempre.
+- **Unirte al equipo.** El dueño te manda una invitación (un solo trozo de texto). En los ajustes del proyecto, «Equipo» → «Unirme»: la pegas y pulsas «Conectar». Si a tu PC le falta algo (Tailscale, entrar en él o estar en la red del equipo), CHAIN te lo dice con su botón. Mientras, sigue trabajando como siempre.
 - **Montar el server.** El dueño pulsa «Crear el server del equipo» y CHAIN le da, clic a clic, un **código de
   instalación**. Quien administra la máquina del server descarga **«Instalar-CHAIN-server.exe»** (va con cada versión
   de CHAIN, en la misma página de descargas, firmado), lo abre, acepta el permiso de administrador y pega el código.
@@ -193,17 +180,11 @@ el server y por qué es seguro» lo tienes entero.
 
 ## Cómo se actualiza
 
-CHAIN mira sola si hay una versión nueva al abrirse y cada pocas horas (si no puede mirar, lo vuelve a intentar en una
-hora). Si la hay, te enseña **«Hay una versión nueva · Actualizar»** con lo que trae (qué hay nuevo y qué se ha
-arreglado) en todas sus páginas, también en «Qué falta» y en Proyectos, y en la barra de arriba sale la versión nueva.
-Si «Actualizar solo» está encendido, se pone al día ella sola en cuanto no estás escribiendo y ningún paso usa lo que
-cambia, aunque no tengas ningún proyecto en marcha.
+CHAIN mira sola si hay una versión nueva al abrirse y cada pocas horas (si no puede mirar, lo vuelve a intentar en una hora). Si la hay, te enseña **«Hay una versión nueva · Actualizar»** con lo que trae (qué hay nuevo y qué se ha arreglado) en todas sus páginas, también en «Qué falta» y en «Mis proyectos», y en la barra de arriba sale la versión nueva. Si «Actualizar solo» está encendido, se pone al día ella sola en cuanto no estás escribiendo y ningún paso usa lo que cambia, aunque no tengas ningún proyecto en marcha.
 
 ![El aviso de versión nueva, con sus novedades](img/aviso-version.png)
 
-Al pulsar **«Actualizar»**, CHAIN descarga la versión nueva, comprueba que ha llegado entera (tamaño y huella),
-se cierra un momento, se instala encima y se vuelve a abrir. **Tus proyectos, la cola, tu ficha y tus ajustes se
-quedan como estaban**, y si la cadena estaba haciendo un paso, no se corta: se reinicia cuando acaba.
+Al pulsar **«Actualizar»**, CHAIN descarga la versión nueva, comprueba que ha llegado entera (tamaño y huella), se cierra un momento, se instala encima y se vuelve a abrir. **Tus proyectos, la cola y tus ajustes se quedan como estaban**, y si la cadena estaba haciendo un paso, no se corta: se reinicia cuando acaba.
 
 La primera vez que abres CHAIN después de actualizar sale la ventana **«Novedades»**, con lo que ha cambiado desde la
 versión que tenías (si te has saltado varias, todas juntas). Siempre puedes volver a verlas en **Novedades**.
@@ -252,8 +233,7 @@ Esas incidencias son solo de CHAIN: están cerradas a comentarios de fuera y CHA
 - un número al azar de tu instalación (no del PC), para contar instalaciones sin saber de quién son; en público
   solo sale su huella;
 - si el PC es el principal o uno extra;
-- los ajustes que usas: pasos a la vez (el que has puesto, el que recomienda CHAIN y si usaste «Usar lo
-  recomendado»), si sincroniza con Perforce antes de cada paso y si usas el carril B (sí o no; sin rutas);
+- los ajustes que usas: pasos a la vez (el que has puesto, el que recomienda CHAIN y si usaste «Usar lo recomendado»), si sincroniza con Perforce antes de cada paso y si adelantas las pruebas (sí o no; sin rutas);
 - cuántos proyectos tienes con y sin Unreal y con y sin Perforce (solo números) y cuántas instalaciones viejas de la
   cadena se encontraron;
 - cuántos pasos hay hechos, bloqueados, en curso, listos y en espera, y cuánto duraron los de los últimos 7 días; cuántas veces CHAIN
@@ -282,8 +262,7 @@ siguiera pareciendo personal, no lo guarda.
 - **«Falta Python, que es lo que mueve el panel»:** pulsa «Instalar Python»; se instala solo para ti, sin ventanas, y el panel arranca solo.
 - **«No encuentro Claude Code»:** instálalo, entra una vez con tu cuenta y pulsa «Buscar» en el aviso; o «Elegir…» y
   señala `claude.exe`.
-- **Perforce no conecta:** en Proyectos, revisa servidor, usuario y workspace y pulsa «Probar». Si no usas Perforce,
-  marca «este proyecto va sin Perforce».
+- **Perforce no conecta:** en los «Ajustes» del proyecto, en «Conexión», pulsa «Cambiar», revisa servidor, usuario y workspace y pulsa «Probar».
 - **El panel dice que no se pone al día:** pulsa el botón ↻ del panel.
 - **Un paso se queda parado:** en el panel sale en rojo con el motivo. Clic derecho en el paso → «Reanudar» cuando lo
   hayas resuelto.
