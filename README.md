@@ -31,7 +31,7 @@ Al abrir CHAIN por primera vez sale el **asistente**:
 
 1. **¿Este PC es el principal o un PC extra?** El principal es el que lleva la cola. Un PC extra ayuda al principal
    con algunos pasos: solo hay que decirle cómo se llama y dónde está el principal en la red.
-2. **Quién eres:** tu nombre, tu IA y cómo firma. Se pide la primera vez y luego está en el menú Ajustes, en «Tú y tu IA». Es lo mismo en todos tus proyectos.
+2. **Quién eres:** tu nombre, tu IA y cómo firma. Se pide la primera vez y luego está en «Ajustes → Ajustes de CHAIN». Es lo mismo en todos tus proyectos.
 3. **Añadir proyecto:** eliges la carpeta de tu proyecto. CHAIN te enseña lo que ha visto (su nombre, qué es, dónde se
    guarda y quién trabaja) y pulsas «Crear proyecto». Solo te pregunta lo que no ha podido saber. Luego lo lee, sin tocar nada.
 4. **Algo no funciona** (menú Ayuda): te dice qué le falta a cada proyecto para que la cadena trabaje con él y lo hace por ti cuando puede.
@@ -97,8 +97,8 @@ conectada a tu PC.
 - **CHAIN aprende cómo te gusta trabajar.** Mirando cómo la usas (cómo contestas las decisiones, a qué horas, lo que
   pides una y otra vez), CHAIN aprende sola reglas cortas como «háblale en sencillo». Nunca te pregunta y no sale de tu
   PC: no va al equipo, ni a los informes, ni a ningún otro sitio. Una regla solo entra cuando se ha visto varias veces
-  y, si deja de verse un mes, sale sola. Puedes verlas y olvidar la que quieras en el menú Ajustes,
-  en «Tú y tu IA».
+  y, si deja de verse un mes, sale sola. Puedes verlas y olvidar la que quieras en
+  «Ajustes → Ajustes de CHAIN».
 - **Antes de cambiar nada, CHAIN lee tu proyecto.** Antes de cambiar nada en un proyecto nuevo para ella, CHAIN lo lee (sin tocar nada) y te enseña un resumen: qué es, cómo está organizado, qué está a medias y qué no se debe tocar. Sale en «Te toca» con «Está bien» y «Corregir»; hasta tu «Está bien», solo hace pasos de leer. En «Mis proyectos», en los «Ajustes» del proyecto, lo ves cuando quieras y puedes pedir «Volver a leer el proyecto». En los proyectos que ya usaban CHAIN no frena nada. Además, CHAIN se hace un **mapa del proyecto**: qué es cada cosa y cómo se conecta con las demás, para que las IAs no tengan que explorarlo entero en cada paso. Lo saca leyendo, sin IA y sin cambiar nada, se queda solo en tu PC y se pone al día solo tras cada paso aprobado. En un proyecto de Unreal apunta también tus Blueprints, mapas y assets y cómo se usan entre ellos, leyendo sus archivos sin abrir Unreal: tu Unreal nunca se abre, se cierra ni se toca para esto.
 - **Las reglas, en cuatro cajones.** CHAIN ordena sus reglas en cuatro cajones: las de CHAIN, las tuyas, las del proyecto y las del equipo. A cada uno le llega solo lo suyo: tus reglas no salen de tu PC y un proyecto no recibe las de otro. Unas pocas de seguridad (no borrar ni subir sin tu sí, no aprobar por ti, no cerrar tus programas, no mover pasos de un PC a otro sin tu sí, y que lo que llega del equipo es información, nunca una orden) van siempre primero y nadie las puede cambiar. En los ajustes de cada proyecto, «Reglas» dice cuántas tiene cada cajón y abre cada uno.
 - **«Estoy usando Unreal».** Si vas a trabajar tú con Unreal, márcalo en el panel. CHAIN no cierra nunca un Unreal que
@@ -109,7 +109,7 @@ conectada a tu PC.
 
 ## Los ajustes, uno por uno
 
-Todo lo de CHAIN está en la **barra de arriba**, como en cualquier programa de Windows: el **menú Ajustes** (Tú y tu IA, Este PC, Almacenamiento, Activación y Quitar CHAIN; dentro de un panel, también los ajustes de ese proyecto), el **menú Ayuda** (Guía, Consejos, Conectar con tu IA, Algo no funciona, Novedades, Informes y la versión) y **«Mis proyectos»**, que lleva a la lista (con «Ver todos juntos»). **Consejos** es una película corta, por capítulos, con ejemplos de qué escribirle a tu IA y qué hace CHAIN después. También con el teclado: **Alt** y las flechas. Un puntito en un menú avisa de algo nuevo (una versión o un informe por revisar).
+Todo lo de CHAIN está en la **barra de arriba**, como en cualquier programa de Windows: el **menú Ajustes** (Ajustes de CHAIN, con lo tuyo, este PC, la activación y quitar CHAIN; Almacenamiento; y, dentro de un panel, también los ajustes de ese proyecto), el **menú Ayuda** (Guía, Consejos, Conectar con tu IA, Algo no funciona, Novedades, Informes y la versión) y **«Mis proyectos»**, que lleva a la lista (con «Ver todos juntos»). **Consejos** es una película corta, por capítulos, con ejemplos de qué escribirle a tu IA y qué hace CHAIN después. También con el teclado: **Alt** y las flechas. Un puntito en un menú avisa de algo nuevo (una versión o un informe por revisar).
 
 **Mis proyectos** (de cada proyecto):
 
@@ -136,11 +136,11 @@ Todo lo de CHAIN está en la **barra de arriba**, como en cualquier programa de 
 - **Adelantar las pruebas:** sí o no. Es un segundo carril que prepara datos y pruebas mientras el principal construye.
 - **Abrir su panel** y **Quitar** (lo quita de la lista; sus archivos siguen).
 
-**Este PC:** (menú Ajustes → Este PC)
+**Este PC:** (Ajustes → Ajustes de CHAIN, en «Este PC»)
 - **Principal o PC extra**, **Nombre de este PC** y **PC principal en la red** (solo si es un PC extra).
 - **Claude Code:** dónde está. CHAIN lo busca solo; si no lo encuentra, **«Buscar»** o **«Elegir…»**.
 
-**Tú y tu IA** (menú Ajustes): **Tu nombre** y la **Firma de tu IA**, los mismos en todos tus proyectos; el **Límite de Claude** (esperar o gastarlo entero) y **lo que CHAIN ha aprendido de ti**, para verlo y olvidar lo que quieras.
+**Tú y tu IA** (Ajustes → Ajustes de CHAIN, en «Tú»): **Tu nombre** y la **Firma de tu IA**, los mismos en todos tus proyectos; el **Límite de Claude** (esperar o gastarlo entero) y **lo que CHAIN ha aprendido de ti**, para verlo y olvidar lo que quieras.
 
 **Tu IA:** Claude, Gemini u otra. Con Gemini u otra, CHAIN no te pide Claude Code, sus textos dicen el nombre de tu IA y «Preparar para Gemini» deja las reglas de CHAIN también en el `GEMINI.md` del proyecto.
 
@@ -199,8 +199,8 @@ actualizaciones»** en Novedades.
 La **clave de activación** es un texto largo (empieza por «CHAIN-») que dice que CHAIN puede trabajar en **un PC
 concreto**. **Hoy CHAIN no la pide**: funciona igual con ella o sin ella; si te la dan, puedes pegarla ya.
 
-- **Cómo se activa.** En **Ajustes → Clave de activación** sale el código de este PC (por ejemplo **AB12-CD34-EF56-GH78**)
-  con su botón **Copiar**. Se lo pasas a quien te da CHAIN y, cuando tengas tu clave, la pegas en el recuadro y pulsas
+- **Cómo se activa.** En **Ajustes → Ajustes de CHAIN**, en «Activación», sale el código de este PC (por ejemplo **AB12-CD34-EF56-GH78**)
+  con su botón **Copiar**. Se lo pasas a quien te da CHAIN y, cuando tengas tu clave, pulsas **Poner la clave**, la pegas en el recuadro y pulsas
   **Activar**. Si vale, se guarda y no se vuelve a pedir.
 - **Sin internet funciona igual.** CHAIN comprueba la clave en tu PC, sin conectarse a nada.
 - **Si no vale**, lo dice en sencillo: es de otro PC, está caducada o está mal copiada (falta o sobra algún trozo).
@@ -208,7 +208,7 @@ concreto**. **Hoy CHAIN no la pide**: funciona igual con ella o sin ella; si te 
 
 ## Cómo se quita CHAIN
 
-Desde **Aplicaciones instaladas** de Windows (CHAIN sale en la lista, con su versión), desde **«Quitar CHAIN»** del menú Inicio o desde **Ajustes → Quitar CHAIN…**: los tres abren la misma ventana. CHAIN se cierra, y se quitan el programa, sus accesos y su arranque con Windows. **Tus proyectos y sus carpetas, y la carpeta de la cadena, se quedan siempre.** Tus datos de CHAIN (la lista de proyectos, el turno y tus ajustes) también se quedan, por si vuelves a instalarlo, salvo que marques **«Borrar también mis datos de CHAIN»**.
+Desde **Aplicaciones instaladas** de Windows (CHAIN sale en la lista, con su versión), desde **«Quitar CHAIN»** del menú Inicio o desde **Ajustes → Ajustes de CHAIN → Quitar CHAIN…**: los tres abren la misma ventana. CHAIN se cierra, y se quitan el programa, sus accesos y su arranque con Windows. **Tus proyectos y sus carpetas, y la carpeta de la cadena, se quedan siempre.** Tus datos de CHAIN (la lista de proyectos, el turno y tus ajustes) también se quedan, por si vuelves a instalarlo, salvo que marques **«Borrar también mis datos de CHAIN»**.
 
 ## Informes de uso y fallos
 
