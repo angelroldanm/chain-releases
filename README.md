@@ -239,6 +239,7 @@ Esas incidencias son solo de CHAIN: están cerradas a comentarios de fuera y CHA
 - cuántos pasos hay hechos, bloqueados, en curso, listos y en espera, y cuánto duraron los de los últimos 7 días; cuántas veces CHAIN
   desbloqueó un paso sola, por motivo (solo números);
 - los atascos que detectó el vigilante y si se recuperó solo;
+- las horas que tu PC está sin ningún paso en marcha y la causa (te espera a ti, el límite de la IA, nada en la cola, la subida de otro paso, Unreal o compilar, u otra), y las que lleva dos pasos o más a la vez (solo números);
 - si «Actualizar la cadena» de un proyecto acabó bien, las veces que CHAIN iba a abrir una página que no existe y,
   en un PC extra, las veces que estuvo libre con pasos en «listo» sin cogerlos;
 - cómo llega el % de la semana de Claude: si la línea de estado de Claude Code está puesta y funciona, cuántas horas
